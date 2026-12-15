@@ -3,333 +3,472 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UET Bus – Driver</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<title>UET Bus Tracker – Driver</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; background: #f3f4f6; color: #1f2937; }
-  .wrap { max-width: 480px; margin: 0 auto; padding: 14px; }
-  h1 { font-size: 22px; margin: 4px 0 12px; }
-  .box { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-  label { display: block; font-weight: 600; margin: 10px 0 4px; }
-  select, input { width: 100%; padding: 12px; font: inherit; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; }
-  button { width: 100%; padding: 14px; font: 600 17px system-ui, sans-serif; border: 0; border-radius: 10px; margin-top: 12px; cursor: pointer; color: #fff; background: #2563eb; }
-  button:disabled { opacity: .5; cursor: default; }
-  .green { background: #16a34a; } .red { background: #dc2626; } .grey { background: #6b7280; }
-  .msg { margin-top: 10px; font-size: 14px; color: #4b5563; }
-  .msg.err { color: #b91c1c; }
-  .check { display: flex; gap: 8px; align-items: center; font-weight: normal; margin-top: 12px; }
-  .check input { width: auto; }
-  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 13px; font-weight: 600; background: #e5e7eb; }
+  body {
+    margin: 0;
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #f3f4f6;
+    color: #111827;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 16px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  h1 { font-size: 22px; margin: 0; }
+  header a { font-size: 14px; color: #2563eb; text-decoration: none; font-weight: 600; }
+
+  .card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  label { display: block; font-size: 14px; font-weight: 600; color: #374151; margin: 12px 0 5px; }
+  label:first-child { margin-top: 0; }
+  select, input {
+    width: 100%;
+    padding: 13px 12px;
+    font: 17px system-ui, sans-serif;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #fff;
+    color: #111827;
+  }
+  select:disabled, input:disabled { background: #f3f4f6; color: #6b7280; }
+
+  .btns { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+  button {
+    width: 100%;
+    padding: 16px;
+    font: 700 18px system-ui, sans-serif;
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .45; cursor: default; }
+  #startBtn { background: #16a34a; }
+  #endBtn   { background: #dc2626; }
+  .hidden   { display: none !important; }
+
+  .status-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    background: #e5e7eb;
+    color: #374151;
+  }
   .badge.live { background: #dcfce7; color: #166534; }
   .badge.warn { background: #fef3c7; color: #92400e; }
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; font-size: 13px; color: #6b7280; }
-  .stats div { background: #f9fafb; border-radius: 8px; padding: 8px; }
-  .stats b { display: block; font-size: 18px; color: #1f2937; }
-  #map { height: 240px; border-radius: 12px; border: 1px solid #e5e7eb; }
-  .hidden { display: none !important; }
-  a { color: #2563eb; }
+  .badge.err  { background: #fee2e2; color: #991b1b; }
+  #wakeInfo   { font-size: 12.5px; color: #6b7280; }
+
+  #msg { margin-top: 10px; font-size: 14.5px; color: #374151; }
+  #msg.err  { color: #b91c1c; font-weight: 600; }
+  #msg.warn { color: #92400e; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 12px; }
+  .stat span { display: block; font-size: 12.5px; color: #6b7280; }
+  .stat b { display: block; font-size: 19px; margin-top: 2px; color: #111827; }
+  .foot { font-size: 13px; color: #6b7280; text-align: center; margin-top: 8px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🚌 UET Bus – Driver</h1>
+  <header>
+    <h1>🚌 UET Driver GPS</h1>
+    <a href="index.html">Student Map →</a>
+  </header>
 
-  <!-- Screen 1: login -->
-  <div id="loginBox" class="box">
-    <label for="bus">Your bus</label>
-    <select id="bus"><option value="">Loading…</option></select>
-    <label for="pin">PIN</label>
-    <input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6-digit PIN">
-    <button id="loginBtn">Log in</button>
-    <div id="loginMsg" class="msg"></div>
+  <div class="card">
+    <label for="busSelect">Bus Number</label>
+    <select id="busSelect"><option value="">Loading buses…</option></select>
+
+    <label for="pinInput">Driver PIN</label>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Enter PIN (demo: 1234)">
+
+    <label for="dirSelect">Direction</label>
+    <select id="dirSelect">
+      <option value="morning">Morning (To UET)</option>
+      <option value="afternoon">Afternoon (From UET)</option>
+    </select>
+
+    <div class="btns">
+      <button id="startBtn">▶ Start Trip</button>
+      <button id="endBtn" class="hidden">■ End Trip</button>
+    </div>
   </div>
 
-  <!-- Screen 2: trip -->
-  <div id="tripBox" class="hidden">
-    <div class="box">
-      <div id="who"></div>
-      <label for="direction">Trip</label>
-      <select id="direction">
-        <option value="morning">Morning (to UET)</option>
-        <option value="afternoon">Afternoon (from UET)</option>
-      </select>
-      <label class="check"><input type="checkbox" id="demo"> Demo GPS (bus drives the route by itself – for testing)</label>
-      <button id="startBtn" class="green">▶ Start trip</button>
-      <button id="endBtn" class="red hidden">■ End trip</button>
-      <div id="tripMsg" class="msg"></div>
+  <div class="card">
+    <div class="status-row">
+      <span id="badge" class="badge">Idle</span>
+      <span id="wakeInfo"></span>
     </div>
+    <div id="msg">Select your bus, enter PIN, and tap Start Trip.</div>
 
-    <div class="box">
-      <span id="badge" class="badge">Not started</span>
-      <div class="stats">
-        <div>Updates sent<b id="sSent">0</b></div>
-        <div>Speed<b id="sSpeed">–</b></div>
-        <div>GPS accuracy<b id="sAcc">–</b></div>
-        <div>Last update<b id="sLast">–</b></div>
-      </div>
+    <div class="grid">
+      <div class="stat"><span>Last sent</span><b id="lastSent">–</b></div>
+      <div class="stat"><span>Accuracy</span><b id="accuracy">–</b></div>
+      <div class="stat"><span>Speed</span><b id="speed">–</b></div>
+      <div class="stat"><span>Pings sent</span><b id="pingCount">0</b></div>
     </div>
-
-    <div id="map"></div>
-    <button id="logoutBtn" class="grey">Log out</button>
   </div>
-  <p class="msg">Keep this page open and the screen on during the trip. <a href="index.html">Student map</a></p>
+
+  <div class="foot" id="coordsInfo">Keep this page open while driving. Geolocation requires HTTPS.</div>
 </div>
 
 <script>
-// ===== CONFIG =====
-const SUPABASE_URL  = "https://svsinsyctdptbbznwzww.supabase.co";
-const SUPABASE_KEY  = "sb_publishable_8WERt4JTSU0ivud_0H90Cw_P3bBd1Dz";   // publishable key only (NEVER the secret key)
-const SEND_EVERY_MS = 5000;   // send position every 5 s
-const DEMO_KMH      = 36;     // demo bus speed shown on the map
-const DEMO_SPEEDUP  = 10;     // demo bus moves 10x faster than real time (like simulator.py)
-// ==================
+// ===== CONFIG: paste your values here =====
+const SUPABASE_URL = "https://svsinsyctdptbbznwzww.supabase.co";
+const SUPABASE_KEY = "sb_publishable_8WERt4JTSU0ivud_0H90Cw_P3bBd1Dz"; // sb_publishable_... (NEVER the secret key)
+const PING_MS      = 5000;                                             // send a ping at most every 5 s
+// ==========================================
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-function km(a, b) {                                   // distance between [lat, lon] points
+
+function km(a, b) {
   const R = 6371, rad = Math.PI / 180;
   const dLat = (b[0] - a[0]) * rad, dLon = (b[1] - a[1]) * rad;
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 }
-function msg(el, text, isErr) { el.textContent = text; el.className = "msg" + (isErr ? " err" : ""); }
 
-// ----- Supabase REST: GET a table, or POST to an RPC function -----
-async function rest(path, body) {
+// ----- Supabase REST + RPC helper -----
+async function supabase(path, body) {
   const headers = { apikey: SUPABASE_KEY, "Content-Type": "application/json" };
   if (SUPABASE_KEY.startsWith("eyJ")) headers.Authorization = "Bearer " + SUPABASE_KEY;
   const opts = body === undefined ? { headers } : { method: "POST", headers, body: JSON.stringify(body) };
   const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, opts);
   const txt = await r.text();
   let data = null;
-  try { data = txt ? JSON.parse(txt) : null; } catch { /* not JSON */ }
-  if (!r.ok) throw new Error(data?.message || `${r.status} ${txt.slice(0, 150)}`);
+  try { data = txt ? JSON.parse(txt) : null; } catch { /* plain text */ }
+  if (!r.ok) {
+    const err = new Error(data?.message || `${r.status}: ${txt.slice(0, 140)}`);
+    err.status = r.status;
+    err.code = data?.code;
+    throw err;
+  }
   return data;
 }
-// every driver function gets bus number + PIN, then its own arguments
-const rpc = (name, args = {}) => rest("rpc/" + name, { p_bus_number: session.bus, p_pin: session.pin, ...args });
 
-function hint(e) {
-  const m = String(e.message);
-  if (m.includes("Could not find the function")) return "Driver functions missing – run step6_driver_functions.sql in Supabase.";
-  if (m.includes("permission denied")) return "Permission denied – check the GRANT lines in step6_driver_functions.sql.";
-  if (m.includes("Failed to fetch")) return "No internet connection – will retry.";
+function setStatus(badgeText, tone, message) {
+  $("badge").textContent = badgeText;
+  $("badge").className = "badge" + (tone ? " " + tone : "");
+  if (message !== undefined) {
+    $("msg").textContent = message;
+    $("msg").className = tone === "err" ? "err" : (tone === "warn" ? "warn" : "");
+  }
+}
+
+function explainError(e) {
+  const m = String(e?.message || e);
+  if (e?.code === "PGRST202" || m.includes("Could not find the function")) {
+    return "Database functions not found. Run step6_driver_functions.sql in Supabase SQL Editor.";
+  }
+  if (m.includes("42501") || m.toLowerCase().includes("permission denied")) {
+    return "Permission denied. Check GRANT EXECUTE TO anon in step6_driver_functions.sql.";
+  }
   return m;
 }
 
-// ----- state (the PIN is kept only in memory, never saved) -----
-let session = null;          // { bus, pin, info }
-let routePts = [];           // [[lat, lon], ...] stops of this route
-let tripId = null;
-let sendTimer = null, watchId = null, wakeLock = null, busy = false;
-let lastFix = null;          // newest GPS fix { lat, lon, acc, speed, t }
-let prevSent = null;         // last fix we sent (to compute speed)
-let sent = 0;
-let demo = null;             // { pts, seg, pos } when demo GPS is on
+// ----- State -----
+let tripId        = null;
+let activePin     = null;
+let watchId       = null;
+let timerId       = null;
+let wakeLock      = null;
+let latestFix     = null;   // { lat, lon, acc, speedKmh, fixedAt }
+let prevFix       = null;   // previous GPS fix for fallback speed calculation
+let hasUnsent     = false;  // true when latestFix has not been sent yet (e.g. while offline)
+let sending       = false;
+let lastSentMs    = 0;
+let lastAttemptMs = 0;
+let pingsSent     = 0;
 
-// ----- map -----
-const map = L.map("map").setView([31.5794, 74.3567], 12);
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
-let routeLine = null, me = null;
-
-// ----- 1. login -----
+// ----- Load buses dropdown from public.buses -----
 async function loadBuses() {
-  const rows = await rest("route_assignments?select=buses(bus_number),routes(route_code,first_stop)");
-  rows.sort((a, b) => a.buses.bus_number.localeCompare(b.buses.bus_number));
-  $("bus").innerHTML = `<option value="">– choose your bus –</option>` + rows.map(r =>
-    `<option value="${esc(r.buses.bus_number)}">${esc(r.buses.bus_number)} – Route ${esc(r.routes.route_code)} (${esc(r.routes.first_stop)})</option>`).join("");
+  if (!window.isSecureContext) {
+    setStatus("HTTPS Required", "warn", "Phone GPS only works on HTTPS (or localhost). Open your Vercel https:// link on your phone.");
+  }
+  $("dirSelect").value = new Date().getHours() < 12 ? "morning" : "afternoon";
+
+  const rows = await supabase("buses?select=bus_number,status,route_assignments(routes(route_code,first_stop))&order=bus_number");
+  const active = rows.filter(b => !b.status || b.status === "active");
+  $("busSelect").innerHTML = `<option value="">– Select bus –</option>` + active.map(b => {
+    const rel = Array.isArray(b.route_assignments) ? b.route_assignments[0] : b.route_assignments;
+    const r = rel?.routes;
+    const label = r ? `${b.bus_number} – ${r.route_code} (${r.first_stop})` : b.bus_number;
+    return `<option value="${esc(b.bus_number)}">${esc(label)}</option>`;
+  }).join("");
 }
 
-$("loginBtn").onclick = async () => {
-  const bus = $("bus").value, pin = $("pin").value.trim();
-  if (!bus || !pin) return msg($("loginMsg"), "Choose your bus and enter your PIN.", true);
-  $("loginBtn").disabled = true;
-  msg($("loginMsg"), "Checking…");
+// ----- Wake Lock API (keeps phone screen awake during trip) -----
+async function acquireWakeLock() {
+  if (!("wakeLock" in navigator)) {
+    $("wakeInfo").textContent = "";
+    return;
+  }
   try {
-    session = { bus, pin };
-    session.info = await rpc("driver_login");
-    $("pin").value = "";
-    msg($("loginMsg"), "");
-    await showTripScreen();
-  } catch (e) {
-    session = null;
-    msg($("loginMsg"), hint(e), true);
-  }
-  $("loginBtn").disabled = false;
-};
-$("pin").onkeydown = e => { if (e.key === "Enter") $("loginBtn").click(); };
-
-async function showTripScreen() {
-  const i = session.info;
-  $("loginBox").classList.add("hidden");
-  $("tripBox").classList.remove("hidden");
-  $("who").innerHTML = `<b>${esc(i.driver_name)}</b> · ${esc(i.bus_number)}<br>Route ${esc(i.route_code)}: ${esc(i.first_stop)} ⇄ ${esc(i.last_stop || "UET")}`;
-  $("direction").value = new Date().getHours() < 12 ? "morning" : "afternoon";
-
-  const stops = await rest(`route_stops?select=stop_seq,stops(lat,lon)&route_id=eq.${i.route_id}&order=stop_seq`);
-  routePts = stops.map(s => [+s.stops.lat, +s.stops.lon]);
-  map.invalidateSize();                               // map was hidden before
-  if (routeLine) routeLine.remove();
-  if (routePts.length) {
-    routeLine = L.polyline(routePts, { color: "#2563eb", weight: 4, opacity: .5 }).addTo(map);
-    map.fitBounds(routeLine.getBounds(), { padding: [20, 20] });
-  }
-
-  if (i.trip_id) {                                    // page was reloaded during a trip -> continue it
-    tripId = i.trip_id;
-    $("direction").value = i.direction;
-    startSending();
-    msg($("tripMsg"), `Continuing running trip #${tripId}.`);
+    wakeLock = await navigator.wakeLock.request("screen");
+    $("wakeInfo").textContent = "🔆 Screen awake";
+    wakeLock.addEventListener("release", () => {
+      if (tripId !== null) $("wakeInfo").textContent = "";
+    });
+  } catch {
+    $("wakeInfo").textContent = "";
   }
 }
 
-// ----- 2. start / end trip -----
-$("startBtn").onclick = async () => {
-  if (!$("demo").checked && !navigator.geolocation) return msg($("tripMsg"), "This browser has no GPS. Tick Demo GPS to test.", true);
-  $("startBtn").disabled = true;
-  try {
-    tripId = await rpc("driver_start_trip", { p_direction: $("direction").value });
-    sent = 0;
-    startSending();
-    msg($("tripMsg"), `Trip #${tripId} started. Students can see your bus now.`);
-  } catch (e) {
-    msg($("tripMsg"), hint(e), true);
+async function releaseWakeLock() {
+  if (wakeLock) {
+    try { await wakeLock.release(); } catch { /* ignore */ }
+    wakeLock = null;
   }
-  $("startBtn").disabled = false;
-};
-
-$("endBtn").onclick = async () => {
-  if (!confirm("End this trip?")) return;
-  $("endBtn").disabled = true;
-  try {
-    await rpc("driver_end_trip", { p_trip_id: tripId });
-    msg($("tripMsg"), `Trip #${tripId} completed. Thank you!`);
-    stopSending();
-  } catch (e) {
-    msg($("tripMsg"), hint(e), true);
-  }
-  $("endBtn").disabled = false;
-};
-
-$("logoutBtn").onclick = () => {
-  session = null;
-  $("tripBox").classList.add("hidden");
-  $("loginBox").classList.remove("hidden");
-};
-
-function setRunning(on) {
-  $("startBtn").classList.toggle("hidden", on);
-  $("endBtn").classList.toggle("hidden", !on);
-  $("direction").disabled = $("demo").disabled = $("logoutBtn").disabled = on;
-  $("badge").textContent = on ? "Waiting for GPS…" : "Not started";
-  $("badge").className = "badge" + (on ? " warn" : "");
+  $("wakeInfo").textContent = "";
 }
 
-function startSending() {
-  setRunning(true);
-  lastFix = prevSent = null;
-  if ($("demo").checked) {
-    const pts = $("direction").value === "afternoon" ? [...routePts].reverse() : routePts;
-    demo = { pts, seg: 0, pos: 0 };
-  } else {
-    watchId = navigator.geolocation.watchPosition(onGps, onGpsError,
-      { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
-  }
-  sendTimer = setInterval(sendPing, SEND_EVERY_MS);
-  keepScreenOn();
-}
-
-function stopSending() {
-  clearInterval(sendTimer);
-  if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-  sendTimer = watchId = demo = tripId = null;
-  if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
-  setRunning(false);
-}
-
-// ----- 3. GPS -----
-function onGps(p) {
-  const c = p.coords;
-  lastFix = { lat: c.latitude, lon: c.longitude, acc: c.accuracy,
-              speed: c.speed != null ? c.speed * 3.6 : null, t: Date.now() };   // m/s -> km/h
-  showFix();
-}
-function onGpsError(err) {
-  msg($("tripMsg"), "GPS error: " + err.message + (err.code === 1 ? " – allow location access for this site." : ""), true);
-}
-
-// demo mode: move a fixed distance along the route stops every update
-function demoNext() {
-  let step = DEMO_KMH * DEMO_SPEEDUP * (SEND_EVERY_MS / 3600000);   // km per update
-  while (demo.seg < demo.pts.length - 1) {
-    const a = demo.pts[demo.seg], b = demo.pts[demo.seg + 1], len = km(a, b);
-    if (demo.pos + step < len) {
-      demo.pos += step;
-      const f = demo.pos / len;
-      return { lat: a[0] + (b[0] - a[0]) * f, lon: a[1] + (b[1] - a[1]) * f, acc: 5, speed: DEMO_KMH, t: Date.now() };
-    }
-    step -= len - demo.pos;
-    demo.pos = 0;
-    demo.seg++;
-  }
-  const end = demo.pts[demo.pts.length - 1];
-  msg($("tripMsg"), "Demo bus reached the last stop – press End trip.");
-  return { lat: end[0], lon: end[1], acc: 5, speed: 0, t: Date.now() };
-}
-
-function showFix() {
-  const pos = [lastFix.lat, lastFix.lon];
-  if (!me) me = L.circleMarker(pos, { radius: 9, color: "#fff", weight: 3, fillColor: "#dc2626", fillOpacity: 1 }).addTo(map);
-  else me.setLatLng(pos);
-  map.panTo(pos);
-  $("sAcc").textContent = Math.round(lastFix.acc) + " m";
-}
-
-// ----- 4. send position to Supabase -----
-async function sendPing() {
-  if (demo && demo.pts.length) { lastFix = demoNext(); showFix(); }
-  if (!lastFix || tripId === null || busy) return;
-  if (Date.now() - lastFix.t > 30000) { $("badge").textContent = "Waiting for GPS…"; return; }
-
-  let speed = lastFix.speed;
-  if (speed == null && prevSent) {                   // phone gave no speed -> distance / time
-    const hours = (lastFix.t - prevSent.t) / 3600000;
-    speed = hours > 0 ? Math.min(km([prevSent.lat, prevSent.lon], [lastFix.lat, lastFix.lon]) / hours, 120) : 0;
-  }
-  speed = Math.round((speed || 0) * 10) / 10;
-
-  busy = true;
-  try {
-    await rpc("driver_ping", { p_trip_id: tripId, p_lat: lastFix.lat, p_lon: lastFix.lon, p_speed_kmh: speed });
-    prevSent = { ...lastFix };
-    sent++;
-    $("sSent").textContent = sent;
-    $("sSpeed").textContent = speed + " km/h";
-    $("sLast").textContent = new Date().toLocaleTimeString();
-    $("badge").textContent = "● LIVE – students can see you";
-    $("badge").className = "badge live";
-  } catch (e) {
-    $("badge").textContent = "Not sent – retrying";
-    $("badge").className = "badge warn";
-    msg($("tripMsg"), hint(e), true);
-    if (String(e.message).includes("is not running")) stopSending();   // trip was ended elsewhere
-  }
-  busy = false;
-}
-
-// ----- keep the phone screen on during a trip (supported browsers only) -----
-async function keepScreenOn() {
-  try { wakeLock = await navigator.wakeLock?.request("screen"); } catch { /* not supported */ }
-}
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && tripId !== null) keepScreenOn();
+  if (document.visibilityState === "visible" && tripId !== null) acquireWakeLock();
 });
-window.addEventListener("beforeunload", e => { if (tripId !== null) { e.preventDefault(); e.returnValue = ""; } });
 
-loadBuses().catch(e => msg($("loginMsg"), hint(e), true));
+// ----- Start Trip -----
+$("startBtn").onclick = async () => {
+  const bus = $("busSelect").value;
+  const pin = $("pinInput").value.trim();
+  const dir = $("dirSelect").value;
+
+  if (!bus) return setStatus("Idle", "err", "Please select your bus number.");
+  if (!pin) return setStatus("Idle", "err", "Please enter your driver PIN.");
+  if (!("geolocation" in navigator)) {
+    return setStatus("No GPS", "err", "This browser does not support Geolocation.");
+  }
+
+  $("startBtn").disabled = true;
+  setStatus("Starting…", "warn", "Checking PIN and starting trip…");
+
+  try {
+    const id = await supabase("rpc/driver_start_trip", {
+      p_bus_number: bus,
+      p_pin: pin,
+      p_direction: dir
+    });
+    tripId        = id;
+    activePin     = pin;
+    latestFix     = null;
+    prevFix       = null;
+    hasUnsent     = false;
+    lastSentMs    = 0;
+    lastAttemptMs = 0;
+    pingsSent     = 0;
+    $("pingCount").textContent = "0";
+    $("lastSent").textContent  = "–";
+    $("accuracy").textContent  = "–";
+    $("speed").textContent     = "–";
+
+    setControlsRunning(true);
+    setStatus("Waiting for GPS…", "warn", `Trip #${tripId} started. Acquiring high-accuracy GPS signal…`);
+
+    await acquireWakeLock();
+    startGpsWatch();
+  } catch (e) {
+    if (!navigator.onLine || String(e.message).includes("Failed to fetch")) {
+      setStatus("Offline", "err", "Cannot start trip while offline. Connect to the internet and try again.");
+    } else {
+      setStatus("Start Failed", "err", explainError(e));
+    }
+  } finally {
+    $("startBtn").disabled = false;
+  }
+};
+
+// ----- End Trip -----
+$("endBtn").onclick = async () => {
+  if (tripId === null) return;
+  if (!confirm("End this trip now?")) return;
+
+  $("endBtn").disabled = true;
+  setStatus("Ending…", "warn", "Completing trip…");
+
+  try {
+    await supabase("rpc/driver_end_trip", { p_trip_id: tripId, p_pin: activePin });
+    const endedId = tripId;
+    stopGpsWatch();
+    await releaseWakeLock();
+    setControlsRunning(false);
+    setStatus("Completed", "", `Trip #${endedId} ended and removed from live map.`);
+  } catch (e) {
+    if (!navigator.onLine || String(e.message).includes("Failed to fetch")) {
+      setStatus("Offline", "warn", "Offline – could not reach server to end trip. Reconnect and tap End Trip again.");
+    } else {
+      setStatus("Error", "err", explainError(e));
+    }
+  } finally {
+    $("endBtn").disabled = false;
+  }
+};
+
+function setControlsRunning(running) {
+  $("busSelect").disabled = running;
+  $("pinInput").disabled  = running;
+  $("dirSelect").disabled = running;
+  $("startBtn").classList.toggle("hidden", running);
+  $("endBtn").classList.toggle("hidden", !running);
+}
+
+// ----- Geolocation watchPosition + 5 s throttled sender -----
+function startGpsWatch() {
+  watchId = navigator.geolocation.watchPosition(onGpsPosition, onGpsError, {
+    enableHighAccuracy: true,
+    maximumAge: 0,
+    timeout: 15000
+  });
+  // Tick every 1 s, but maybeSend() enforces >= PING_MS (5 s) between pings & retries
+  timerId = setInterval(maybeSend, 1000);
+}
+
+function stopGpsWatch() {
+  if (watchId !== null) {
+    navigator.geolocation.clearWatch(watchId);
+    watchId = null;
+  }
+  if (timerId !== null) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+  tripId    = null;
+  activePin = null;
+  latestFix = null;
+  hasUnsent = false;
+}
+
+function onGpsPosition(pos) {
+  const c = pos.coords;
+  const now = Date.now();
+
+  // Browser gives speed in m/s (or null). Convert to km/h, or estimate from previous fix.
+  let speedKmh = (c.speed != null && c.speed >= 0) ? c.speed * 3.6 : null;
+  if (speedKmh === null && prevFix) {
+    const distKm = km([prevFix.lat, prevFix.lon], [c.latitude, c.longitude]);
+    const dtHours = (now - prevFix.fixedAt) / 3600000;
+    // Ignore tiny GPS jitter smaller than 4 meters so a stationary phone reads 0 km/h
+    speedKmh = (dtHours > 0 && distKm >= 0.004) ? Math.min(distKm / dtHours, 120) : 0;
+  }
+  speedKmh = Math.round((speedKmh || 0) * 10) / 10;
+
+  latestFix = {
+    lat: c.latitude,
+    lon: c.longitude,
+    acc: c.accuracy,
+    speedKmh,
+    fixedAt: now
+  };
+  prevFix = latestFix;
+  hasUnsent = true;
+
+  $("accuracy").textContent = `±${Math.round(c.accuracy)} m`;
+  $("speed").textContent    = `${speedKmh} km/h`;
+  $("coordsInfo").textContent = `Trip #${tripId} · GPS: ${c.latitude.toFixed(5)}, ${c.longitude.toFixed(5)}`;
+
+  maybeSend();
+}
+
+function onGpsError(err) {
+  if (err.code === 1) { // PERMISSION_DENIED
+    setStatus("Permission Denied", "err",
+      "Location access was denied. Allow Location permission in your browser settings, then reload.");
+  } else if (err.code === 2) { // POSITION_UNAVAILABLE
+    setStatus("No GPS Signal", "warn",
+      "GPS position unavailable. Make sure phone Location is ON and step outdoors. Retrying…");
+  } else if (err.code === 3) { // TIMEOUT
+    setStatus("Weak GPS Signal", "warn",
+      "Taking longer than usual to get a GPS fix. Move to open sky – still listening…");
+  } else {
+    setStatus("GPS Error", "warn", err.message || "Unknown GPS error.");
+  }
+}
+
+async function maybeSend() {
+  if (tripId === null || !latestFix || sending) return;
+
+  const now = Date.now();
+  // Enforce at most 1 ping every 5 seconds (both after a success and between offline retries)
+  if (now - lastSentMs < PING_MS || now - lastAttemptMs < PING_MS) return;
+
+  // Send when we have a new fix, an unsent offline fix, or as a 5 s heartbeat while GPS fix is recent (<30 s)
+  const fixAgeMs = now - latestFix.fixedAt;
+  if (!hasUnsent && fixAgeMs > 30000) return;
+
+  if (!navigator.onLine) {
+    lastAttemptMs = now;
+    setStatus("Offline – Queued", "warn",
+      "No internet. Keeping your latest GPS position and retrying automatically…");
+    return;
+  }
+
+  sending = true;
+  lastAttemptMs = now;
+  const fix = latestFix;
+
+  try {
+    await supabase("rpc/driver_ping", {
+      p_trip_id: tripId,
+      p_pin:     activePin,
+      p_lat:     Number(fix.lat.toFixed(6)),
+      p_lon:     Number(fix.lon.toFixed(6)),
+      p_speed:   fix.speedKmh
+    });
+
+    lastSentMs = Date.now();
+    if (latestFix === fix) hasUnsent = false;
+    pingsSent++;
+
+    $("pingCount").textContent = String(pingsSent);
+    $("lastSent").textContent  = new Date(lastSentMs).toLocaleTimeString();
+    setStatus("● Live", "live", `Trip #${tripId} active – sending GPS at most every 5 s.`);
+  } catch (e) {
+    // Keep hasUnsent = true and latestFix intact so the next 5 s tick (or 'online' event) retries
+    hasUnsent = true;
+    if (!navigator.onLine || String(e.message).includes("Failed to fetch")) {
+      setStatus("Offline – Retrying", "warn",
+        "Connection dropped. Keeping last GPS position and retrying every 5 s…");
+    } else {
+      setStatus("Send Error", "err", explainError(e));
+    }
+  } finally {
+    sending = false;
+  }
+}
+
+// Retry promptly as soon as phone reconnects (still throttled to >= 5 s since lastSentMs)
+window.addEventListener("online", () => {
+  if (tripId !== null && latestFix) {
+    lastAttemptMs = 0;
+    maybeSend();
+  }
+});
+window.addEventListener("offline", () => {
+  if (tripId !== null) {
+    setStatus("Offline – Queued", "warn",
+      "Phone went offline. Keeping latest GPS position and retrying when internet returns…");
+  }
+});
+window.addEventListener("beforeunload", e => {
+  if (tripId !== null) { e.preventDefault(); e.returnValue = ""; }
+});
+
+loadBuses().catch(e => setStatus("Error", "err", explainError(e)));
 </script>
 </body>
 </html>
-
