@@ -1,0 +1,253 @@
+route_code,stop_seq,stop_name,morning_time,lat,lon,source
+R01,1,Ring Road,06:55,31.575851,74.434716,found
+R01,2,Askari 10,06:57,31.546218,74.385755,found
+R01,3,Bahar Shah gol chakar,07:00,31.534008,74.385547,estimated
+R01,4,Chongi 2 Gage,07:02,31.525869,74.385409,estimated
+R01,5,Joray Pul,07:05,31.51366,74.385202,estimated
+R01,6,Norani Stop,07:07,31.50552,74.385063,estimated
+R01,7,Askari 9,07:10,31.493311,74.384856,found
+R01,8,Sadar gol chakar,07:12,31.503994,74.37914,estimated
+R01,9,Dharam Pura,07:15,31.520018,74.370565,estimated
+R01,10,Dharam Pura Pul,07:20,31.546724,74.356275,estimated
+R01,11,Link Road/Raam Garh,07:22,31.557407,74.350559,estimated
+R01,12,Shahu Wari Hospital,07:25,31.573431,74.341985,estimated
+R01,13,Ganda Nala,07:27,31.584113,74.336269,found
+R01,14,UET,07:45,31.5794,74.3567,fixed
+R02,1,Ring Road,07:10,31.575851,74.434716,found
+R02,2,Shad Bagh,07:15,31.59813,74.334107,found
+R02,3,Mughal Pura,07:20,31.486873,74.413174,found
+R02,4,Laal Pul,07:23,31.51846,74.404951,estimated
+R02,5,Mughal Pura Chowk,07:25,31.539517,74.399468,estimated
+R02,6,Singh Pura,07:28,31.571104,74.391245,found
+R02,7,UET,07:45,31.5794,74.3567,fixed
+R02A,1,Jallo Mor,,31.582972,74.386652,estimated
+R02A,2,Bata Factory,,31.582972,74.386652,estimated
+R02A,3,Raam Pura,,31.582972,74.386652,estimated
+R02A,4,Munawa,,31.582972,74.386652,estimated
+R02A,5,Kot Kambo,,31.582972,74.386652,estimated
+R02A,6,Bagh wali puli,,31.582972,74.386652,estimated
+R02A,7,Yadgarh,,31.582972,74.386652,estimated
+R02A,8,Swettar Mill,,31.582972,74.386652,estimated
+R02A,9,Qaid-e-Azam interchange,,31.582972,74.386652,estimated
+R02A,10,Chongi,,31.582972,74.386652,estimated
+R02A,11,Momin pura,,31.582972,74.386652,estimated
+R02A,12,Salamat pura,,31.582972,74.386652,found
+R02A,13,Darogha wala,,31.58709,74.387794,found
+R02A,14,Dhobi Ghat,,31.475143,74.332326,found
+R02A,15,Mint Gate,,31.512472,74.348937,estimated
+R02A,16,Suk Nehar,,31.5498,74.365548,estimated
+R02A,17,Shalamar Bagh,,31.587129,74.382159,found
+R02A,18,UET,07:45,31.5794,74.3567,fixed
+R03,1,Defence Mor,06:40,31.513785,74.27776,estimated
+R03,2,Mian Bolay Wala,06:42,31.513785,74.27776,estimated
+R03,3,Adil Hospital,06:43,31.513785,74.27776,estimated
+R03,4,Bilal Store,06:48,31.513785,74.27776,estimated
+R03,5,Laalak Chowk,06:55,31.513785,74.27776,estimated
+R03,6,Police Choki,07:00,31.513785,74.27776,estimated
+R03,7,LESCO,07:05,31.513785,74.27776,found
+R03,8,Total Pump,07:07,31.472161,74.302574,found
+R03,9,Punjab Society,07:12,31.464917,74.25988,found
+R03,10,Defence Mor,07:20,31.500152,74.333214,estimated
+R03,11,Kent,07:23,31.513366,74.360714,estimated
+R03,12,Girja Chowk,07:25,31.522175,74.379048,found
+R03,13,Sadar Chowk,07:30,31.536481,74.373461,estimated
+R03,14,UET,07:45,31.5794,74.3567,fixed
+R04,1,R. A. Bazar,06:45,31.500219,74.385007,found
+R04,2,Ali Park Mor,06:47,31.500219,74.385007,estimated
+R04,3,Naka CMH,06:50,31.500219,74.385007,estimated
+R04,4,R. A. Bazar,06:53,31.500219,74.385007,found
+R04,5,Workshop/Walton road,07:00,31.506099,74.379738,estimated
+R04,6,Walton Stop,07:05,31.510299,74.375974,estimated
+R04,7,School Stop,07:08,31.512819,74.373716,estimated
+R04,8,Koray Pind,07:10,31.514499,74.37221,estimated
+R04,9,Shami Road,07:15,31.5187,74.368447,found
+R04,10,Fortress Stadium,07:20,31.531784,74.366064,found
+R04,11,Zafar Ali Road,07:23,31.538746,74.352454,found
+R04,12,UET,07:45,31.5794,74.3567,fixed
+R05,1,General Hospital,06:50,31.454903,74.350073,found
+R05,2,Chongi Amer Sidhu,06:52,31.456786,74.345463,estimated
+R05,3,Kot Lakhpat Station,06:55,31.45961,74.338547,found
+R05,4,Treet Blade Factory,06:59,31.465027,74.337613,estimated
+R05,5,Mochi Pura Link road,07:02,31.46909,74.336912,estimated
+R05,6,Model Town Perchi,07:05,31.473153,74.336211,estimated
+R05,7,R-Block Model Town,07:06,31.474508,74.335977,found
+R05,8,Link Mor Model Town,07:10,31.480687,74.335024,estimated
+R05,9,A-Block Markeet,07:15,31.488412,74.333832,estimated
+R05,10,Model Town Mor,07:20,31.496136,74.332639,found
+R05,11,UET,07:45,31.5794,74.3567,fixed
+R06,1,Nursery Stop,06:50,31.5794,74.3567,estimated
+R06,2,Green Town Bazar,06:55,31.5794,74.3567,estimated
+R06,3,Choras Tanki,07:00,31.5794,74.3567,estimated
+R06,4,,07:06,31.5794,74.3567,estimated
+R06,5,Nala Girja Stop,07:13,31.5794,74.3567,estimated
+R06,6,Nursery,07:15,31.5794,74.3567,estimated
+R06,7,Gool chakar Model Town,07:18,31.5794,74.3567,estimated
+R06,8,UET,07:45,31.5794,74.3567,fixed
+R07,1,Nishtar Colony,06:55,31.419825,74.358384,found
+R07,2,Waheed Colony,07:00,31.51001,74.310926,found
+R07,3,Venus society,07:03,31.43706,74.35234,found
+R07,4,Atteri,07:05,31.465619,74.351392,estimated
+R07,5,Bank Stop,07:07,31.494178,74.350444,estimated
+R07,6,Chungi,07:10,31.537016,74.349023,estimated
+R07,7,Ghazi road,07:12,31.565574,74.348075,found
+R07,8,Qainchi,07:15,31.464367,74.348214,found
+R07,9,Ghulab Devi,07:20,31.4825,74.342215,found
+R07,10,UET,07:40,31.5794,74.3567,fixed
+R08,1,Shoukat Khanam,06:50,31.471183,74.302785,estimated
+R08,2,Shouq Chowk,06:52,31.471183,74.302785,found
+R08,3,Allah Hoo Chowk,07:00,31.469477,74.298975,found
+R08,4,Jinnah Hospital,07:10,31.484623,74.297108,found
+R08,5,Fardoos Markeet,07:15,31.496013,74.323506,estimated
+R08,6,Hussain Chowk,07:20,31.507402,74.349904,found
+R08,7,Main Markeet,07:25,31.521802,74.351264,estimated
+R08,8,UET,07:45,31.5794,74.3567,fixed
+R09,1,Wapda Town,06:55,31.436878,74.269981,found
+R09,2,HBL office,06:57,31.471415,74.283777,estimated
+R09,3,Kakes & Bakes bakeri,06:58,31.488683,74.290674,estimated
+R09,4,Mosque Chowk,07:00,31.523221,74.304469,estimated
+R09,5,Govt. College,07:03,31.575027,74.325162,found
+R09,6,Wapda Town Gool Chakar,07:05,31.575235,74.326664,estimated
+R09,7,UET,07:45,31.5794,74.3567,fixed
+R10,1,Ghazi Chowk,07:00,31.483951,74.386149,found
+R10,2,Gondal Chowk,07:02,31.439954,74.292662,found
+R10,3,Butt Chowk,07:04,31.443161,74.294319,found
+R10,4,Al jannat chowk,07:06,31.494197,74.388119,found
+R10,5,U M T,07:08,31.481963,74.330526,estimated
+R10,6,Khokhar Chowk,07:10,31.469728,74.272932,found
+R10,7,Ghangh chowk,07:12,31.469728,74.272932,estimated
+R10,8,Aslam Chowk,07:45,31.469728,74.272932,estimated
+R11,1,Akbar Chowk,07:00,31.467621,74.306911,found
+R11,2,Gormay chowk,07:04,31.479299,74.309105,estimated
+R11,3,Nes Pak,07:05,31.482219,74.309653,estimated
+R11,4,School Stop,07:07,31.488058,74.310751,estimated
+R11,5,Beheeka Mor,07:13,31.505575,74.314042,estimated
+R11,6,Naqsha Stop,07:17,31.517253,74.316236,found
+R11,7,Muslim town Mor,07:20,31.523911,74.320571,estimated
+R11,8,Achra mor,07:23,31.53057,74.324907,estimated
+R11,9,Shama Stop,07:25,31.535009,74.327797,estimated
+R11,10,Abid Markeet,07:30,31.546107,74.335023,estimated
+R11,11,Ganga ram markeet,07:33,31.552765,74.339358,estimated
+R11,12,UET,07:45,31.5794,74.3567,fixed
+R12,1,Hussaini Markeet,06:58,31.463244,74.25976,estimated
+R12,2,CNG Pump,07:00,31.463244,74.25976,estimated
+R12,3,Expo Center,07:03,31.463244,74.25976,found
+R12,4,Khokhar Chowk,07:08,31.469728,74.272932,found
+R12,5,School Stop,07:10,31.509885,74.274678,estimated
+R12,6,Doctor Hospital,07:12,31.550041,74.276425,found
+R12,7,Wafaqi Colony,07:15,31.481735,74.290773,found
+R12,8,Punjab University,07:22,31.569937,74.308947,found
+R12,9,Laal Puli,07:25,31.560677,74.324667,estimated
+R12,10,Mall Road,07:27,31.554504,74.335147,found
+R12,11,Mayo Garden,07:35,31.554822,74.349337,found
+R12,12,Asif Center,07:37,31.554822,74.349337,estimated
+R12,13,Sardar H/S,07:40,31.554822,74.349337,estimated
+R13,1,Multan Chungi,07:04,31.496067,74.263701,found
+R13,2,Hathi Chowk,07:06,31.496466,74.268408,estimated
+R13,3,Mustafa Town,07:08,31.496866,74.273114,found
+R13,4,Kareem Block,07:10,31.50509,74.276889,estimated
+R13,5,Sikandar Block,07:13,31.517425,74.282551,estimated
+R13,6,Raza Block,07:16,31.529761,74.288213,found
+R13,7,Science College,07:17,31.494031,74.29275,found
+R13,8,Shadman under pas,07:25,31.518422,74.311022,estimated
+R13,9,Jinnah Bagh Gate,07:30,31.533667,74.322441,estimated
+R13,10,Devas Road,07:35,31.548911,74.333861,estimated
+R13,11,UET,07:45,31.5794,74.3567,fixed
+R14,1,Allama Iqbal Town (4 # Tainki),06:55,31.521161,74.270102,estimated
+R14,2,Moon Markeet,07:00,31.521161,74.270102,estimated
+R14,3,Kali Kothi Stop,07:02,31.521161,74.270102,estimated
+R14,4,Darbar Stop Sabza Zar,07:04,31.521161,74.270102,estimated
+R14,5,Ground Stop,07:06,31.521161,74.270102,estimated
+R14,6,Liaqat Chowk,07:10,31.521161,74.270102,found
+R14,7,UET,07:50,31.5794,74.3567,fixed
+R15,1,Akbari Store,06:50,31.549952,74.299252,estimated
+R15,2,Dubai Chowk,06:52,31.549952,74.299252,estimated
+R15,3,Kareem Markeet,06:55,31.549952,74.299252,estimated
+R15,4,,06:57,31.549952,74.299252,estimated
+R15,5,,06:59,31.549952,74.299252,estimated
+R15,6,Kareem Markeet,07:00,31.549952,74.299252,estimated
+R15,7,,07:01,31.549952,74.299252,estimated
+R15,8,Multan Road,07:02,31.549952,74.299252,found
+R15,9,Awan Town,07:03,31.503269,74.267761,found
+R15,10,Awan Town,07:05,31.503269,74.267761,found
+R15,11,Shah Noor,07:09,31.588276,74.20793,found
+R15,12,Kaleem Mor,07:12,31.587537,74.220328,estimated
+R15,13,UET,07:45,31.5794,74.3567,fixed
+R16,1,Ali Hospital,06:45,31.571742,74.381112,found
+R16,2,Rai wand By Pas,06:48,31.511029,74.310141,estimated
+R16,3,Pasco Society,06:50,31.470553,74.262826,estimated
+R16,4,EME,06:52,31.430077,74.215512,found
+R16,5,Shah Pur Kanjaraan,06:57,31.461788,74.325128,estimated
+R16,6,Park View,07:00,31.480815,74.390897,found
+R16,7,Thokar,07:03,31.472022,74.240428,found
+R16,8,Doctor Hospital,07:10,31.550041,74.276425,found
+R16,9,UET,07:45,31.5794,74.3567,fixed
+R17,1,Orphanage,07:00,31.55661,74.302757,found
+R17,2,Shahzan Factory,07:05,31.585696,74.330377,estimated
+R17,3,Niazi Adda,07:07,31.597331,74.341425,estimated
+R17,4,Band road,07:09,31.608965,74.352473,found
+R17,5,Double Road,07:13,31.591244,74.302,found
+R17,6,Park Stop Mini Market,07:15,31.590604,74.304957,estimated
+R17,7,Park Stop,07:17,31.589963,74.307914,estimated
+R17,8,Shanai Mall,07:20,31.589003,74.312349,estimated
+R17,9,Saman Abad Mor,07:25,31.587403,74.319741,estimated
+R17,10,UET,07:50,31.5794,74.3567,fixed
+R18,1,Pehla Gool Chakar,07:05,31.531025,74.300958,estimated
+R18,2,Second Gool Chakar,07:07,31.531025,74.300958,estimated
+R18,3,Bohar Wala Chowk,07:10,31.531025,74.300958,estimated
+R18,4,Choudhry Colony,07:13,31.531025,74.300958,estimated
+R18,5,Shabab Chowk,07:15,31.531025,74.300958,found
+R18,6,Pakki Thathi,07:18,31.523152,74.289075,found
+R18,7,Bastami Road,07:21,31.534221,74.296405,found
+R18,8,Shairan Wali Kothi,07:23,31.535283,74.309915,estimated
+R18,9,School Stop,07:25,31.536345,74.323425,estimated
+R18,10,Gool Chakar Nala,07:26,31.536876,74.33018,estimated
+R18,11,Ponch Road Islamia,07:28,31.537938,74.34369,estimated
+R18,12,Islamia Park 1st Gool Chakar,07:30,31.539,74.3572,estimated
+R18,13,Mosque,07:30,31.539,74.3572,estimated
+R18,14,Quarter,07:31,31.539531,74.363955,estimated
+R18,15,Chaborji,07:32,31.540062,74.37071,estimated
+R18,16,Mian Sb,07:33,31.540593,74.377465,found
+R18,17,Abid Markeet,07:35,31.544608,74.348651,estimated
+R18,18,Waris Road,07:37,31.548622,74.319837,found
+R18,19,Ganga Raam,07:40,31.558881,74.332124,estimated
+R18,20,Shimla Phari,07:45,31.569141,74.344412,estimated
+R18,21,UET,,31.5794,74.3567,fixed
+R19,1,Local Govt. Complex,07:15,31.479489,74.300554,estimated
+R19,2,Main Bazar Islam pura,07:18,31.479489,74.300554,estimated
+R19,3,District Kachari,07:25,31.479489,74.300554,estimated
+R19,4,Anar Kali,07:30,31.479489,74.300554,estimated
+R19,5,Chaman Ice Cream,07:32,31.479489,74.300554,found
+R19,6,UET,07:45,31.5794,74.3567,fixed
+R20,1,Kot Abdul Malik,07:00,31.625889,74.229948,found
+R20,2,Baddu Puli,07:02,31.604296,74.271258,estimated
+R20,3,Beghum Kot,07:03,31.5935,74.291913,estimated
+R20,4,Yousaf Park,07:05,31.571906,74.333223,found
+R20,5,Rustam Factory,07:08,31.540245,74.322211,estimated
+R20,6,25 # Stop,07:10,31.519138,74.31487,found
+R20,7,G A Musa,07:12,31.617554,74.291269,found
+R20,8,Ring Road,07:18,31.575851,74.434716,found
+R20,9,Amir Road,07:25,31.578483,74.297768,found
+R20,10,Shad Bagh Gol Chakar,07:30,31.570359,74.340337,estimated
+R20,11,New Shad Bagh,07:33,31.565485,74.365879,estimated
+R20,12,Taj Pura,07:37,31.558986,74.399934,found
+R20,13,Na Khuda Chowk,07:40,31.563697,74.389957,estimated
+R20,14,UET,07:50,31.5794,74.3567,fixed
+R21,1,Narowal Chowk,06:45,31.591264,74.318877,estimated
+R21,2,Offier Mil,06:55,31.591264,74.318877,estimated
+R21,3,Ravi Riyan,07:00,31.591264,74.318877,estimated
+R21,4,KSK Pump/Tool Plaza,07:10,31.591264,74.318877,estimated
+R21,5,Imamia Colony/Phatak,07:20,31.591264,74.318877,estimated
+R21,6,Lari Adda,07:40,31.591264,74.318877,found
+R21,7,UET,07:50,31.5794,74.3567,fixed
+R22,1,Matchis Factory,07:10,31.592512,74.303201,estimated
+R22,2,Thana Stop,07:11,31.592512,74.303201,estimated
+R22,3,Shadi Hall,07:15,31.592512,74.303201,estimated
+R22,4,Station Shahdra,07:18,31.592512,74.303201,estimated
+R22,5,Kachari Stop,07:20,31.592512,74.303201,estimated
+R22,6,Shahdra Mor,07:23,31.592512,74.303201,estimated
+R22,7,Kasur Pura,07:25,31.592512,74.303201,found
+R22,8,Metro Stop,07:28,31.584364,74.303511,estimated
+R22,9,Data Darbar,07:30,31.578932,74.303719,found
+R22,10,Shalami Markeet,07:33,31.580499,74.315023,estimated
+R22,11,Delhi Gate,07:36,31.582066,74.326326,found
+R22,12,UET,07:45,31.5794,74.3567,fixed

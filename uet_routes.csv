@@ -1,0 +1,24 @@
+route_code,first_stop,last_stop,morning_start,morning_arrival,afternoon_departure,afternoon_end,total_duration,notes
+R01,Ring Road,UET,06:55,07:45,16:15,17:10,0:32,
+R02,Ring Road,UET,07:10,07:45,16:15,16:50,0:35,
+R02A,Jallo Mor,UET,,07:45,16:15,,,Only UET time listed; afternoon times blank
+R03,Defence Mor,UET,06:40,07:45,16:15,17:20,1:05,Defence Mor appears twice in route
+R04,R. A. Bazar,UET,06:45,07:45,16:15,17:15,1:00,R. A. Bazar appears twice in route
+R05,General Hospital,UET,06:50,07:45,16:15,17:10,0:55,
+R06,Nursery Stop,UET,06:50,07:45,16:15,17:10,0:55,One stop has no name
+R07,Nishtar Colony,UET,06:55,07:40,16:15,17:00,0:45,
+R08,Shoukat Khanam,UET,06:50,07:45,16:15,17:10,0:55,
+R09,Wapda Town,UET,06:55,07:45,16:15,17:05,0:50,
+R10,Ghazi Chowk,Aslam Chowk,07:00,07:45,16:15,17:00,0:45,No UET stop listed; afternoon starts at Aslam Chowk
+R11,Akbar Chowk,UET,07:00,07:45,16:15,17:00,0:45,
+R12,Hussaini Markeet,Sardar H/S,06:58,07:40,16:15,16:57,0:42,No UET stop listed; afternoon starts at Sardar H/S
+R13,Multan Chungi,UET,07:04,07:45,16:15,16:56,0:41,
+R14,Allama Iqbal Town (4 # Tainki),UET,06:55,07:50,16:15,17:10,0:55,
+R15,Akbari Store,UET,06:50,07:45,16:15,17:10,0:58,Afternoon duration 0:55; three unnamed stops; Kareem Markeet and Awan Town repeated
+R16,Ali Hospital,UET,06:45,07:45,16:15,17:15,1:00,
+R17,Orphanage,UET,07:00,07:50,16:15,17:05,0:50,
+R18,Pehla Gool Chakar,UET,07:05,,16:15,,0:40,UET time missing; afternoon times blank
+R19,Local Govt. Complex,UET,07:15,07:45,16:15,16:45,0:30,
+R20,Kot Abdul Malik,UET,07:00,07:50,16:15,17:05,0:57,Afternoon duration 0:50
+R21,Narowal Chowk,UET,06:45,07:50,16:15,17:20,1:05,
+R22,Matchis Factory,UET,07:10,07:45,16:15,16:50,0:35,

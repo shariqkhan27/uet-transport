@@ -1,0 +1,20 @@
+# UET Transport Management
+
+DWBI course project (UET Lahore): live bus tracking website + data warehouse + BI dashboards.
+
+## Files
+| File | Purpose |
+|------|---------|
+| `index.html` | Student live map (Leaflet + Supabase REST, publishable key only) |
+| `uet_routes.csv`, `uet_route_stops*.csv` | Route and stop data from the UET website |
+| `geocode_stops.py` | Finds stop coordinates (OpenStreetMap Nominatim + interpolation) |
+| `stop_picker.html` | Tool to fix stop positions by hand |
+| `make_seed.py`, `seed.sql` | Database seed data |
+| `simulator.py` | GPS simulator (sends fake bus positions every 3 s) |
+
+## Setup
+1. Create `.env` (not committed) with `SUPABASE_URL` and `SUPABASE_KEY`.
+2. Run the simulator: `python simulator.py`
+3. Open `index.html` or the Vercel deployment.
+
+Database: Supabase (PostgreSQL) with Row Level Security; the website can only read public tables.
