@@ -5,6 +5,8 @@ DWBI course project (UET Lahore): live bus tracking website + data warehouse + B
 ## Files
 | File | Purpose |
 |------|---------|
+| `driver.html` | Driver page: login with bus + PIN, sends phone GPS every 5 s |
+| `step6_driver_functions.sql` | Secure database functions used by the driver page |
 | `index.html` | Student live map (Leaflet + Supabase REST, publishable key only) |
 | `uet_routes.csv`, `uet_route_stops*.csv` | Route and stop data from the UET website |
 | `geocode_stops.py` | Finds stop coordinates (OpenStreetMap Nominatim + interpolation) |
@@ -18,3 +20,4 @@ DWBI course project (UET Lahore): live bus tracking website + data warehouse + B
 3. Open `index.html` or the Vercel deployment.
 
 Database: Supabase (PostgreSQL) with Row Level Security; the website can only read public tables.
+

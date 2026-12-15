@@ -16,3 +16,8 @@ desktop.ini
 
 # Vercel
 .vercel/
+
+
+# Driver PINs (private)
+driver_pins*.csv
+*pins*.csv
