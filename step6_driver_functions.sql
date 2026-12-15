@@ -207,3 +207,4 @@ left join public.route_assignments ra on ra.driver_id = n.driver_id
 left join public.buses b       on b.bus_id = ra.bus_id
 left join public.routes r      on r.route_id = ra.route_id
 order by b.bus_number nulls last;
+
