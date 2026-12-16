@@ -32,3 +32,7 @@ Database: Supabase (PostgreSQL) with Row Level Security; the website can only re
 ## Step 9 - ETL pipeline
 - `etl.py` : Extract (Postgres OLTP + `uet_routes.csv`), Transform (cleaning, deduplication, SCD2, missing times), Load (incremental watermark via `dw.etl_log`) + Data Quality report
 - `run_etl.bat` : Windows Task Scheduler wrapper for nightly ETL runs
+
+## Step 10 & 11 - Power BI & Final Report
+- `etl.py --export-csv` : exports `dw` star-schema CSVs to `dw_export/` for Power BI
+- `PROJECT_REPORT.md` : full DWBI report, 10-slide presentation outline, and 3-minute live demo script
