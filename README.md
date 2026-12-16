@@ -25,3 +25,6 @@ Database: Supabase (PostgreSQL) with Row Level Security; the website can only re
 ## Step 7 - history
 - `step7_history_tables.sql` : stop_events table + trips.passenger_count / is_simulated
 - `generate_history.py` : one semester of simulated trips (needs `pip install psycopg2-binary` and DATABASE_URL in .env)
+
+## Step 8 - data warehouse
+- `step8_dw_schema.sql` : Kimball star schema in schema `dw` (6 dimensions + 2 fact tables + read-only `powerbi_reader` role)
