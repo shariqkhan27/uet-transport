@@ -21,3 +21,5 @@ desktop.ini
 # Driver PINs (private)
 driver_pins*.csv
 *pins*.csv
+
+.agents/

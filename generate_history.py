@@ -314,11 +314,14 @@ def main():
         if "[YOUR-PASSWORD]" in url or "YOUR-PASSWORD" in url:
             sys.exit("DATABASE_URL still contains [YOUR-PASSWORD]. Replace it with your database password.")
         import psycopg2
+        if url.startswith("postgresql:postgresql://"):
+            url = url[len("postgresql:"):]
         try:
             with psycopg2.connect(url, connect_timeout=15) as conn, conn.cursor() as cur:
                 routes = routes_from_db(cur)
         except psycopg2.Error as e:
-            sys.exit(f"Cannot read from the database: {str(e).strip()[:300]}")
+            msg = str(e).strip().replace(url, "<DATABASE_URL>")
+            sys.exit(f"Cannot read from the database: {msg[:300]}")
     if not routes:
         sys.exit("No routes found. Did you run seed.sql?")
     prepare(routes)
@@ -340,3 +343,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
