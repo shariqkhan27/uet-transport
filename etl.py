@@ -625,7 +625,11 @@ def load_dimensions(cur, dim_date, dim_time, dim_route, dim_stop, df_buses, df_d
     for d in df_drivers.itertuples(index=False):
         did = int(d.driver_id)
         dname = str(d.full_name or "").strip()
-        dphone = str(d.phone).strip() if d.phone is not None and str(d.phone).strip() != "" else None
+        raw_phone = d.phone
+        if raw_phone is None or pd.isna(raw_phone) or str(raw_phone).strip() == "":
+            dphone = None
+        else:
+            dphone = str(raw_phone).strip()
 
         if did not in current_drivers:
             cur.execute(
