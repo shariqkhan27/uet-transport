@@ -926,6 +926,45 @@ def print_dq_report(cur, stats):
     print("===========================================================\n")
 
 
+def export_dw_to_csv(url, out_dir="dw_export"):
+    """Fallback for Power BI: export all 8 dw star-schema tables to CSV files."""
+    os.makedirs(out_dir, exist_ok=True)
+    small_tables = [
+        ("dim_date", "date_key"),
+        ("dim_time", "time_key"),
+        ("dim_route", "route_key"),
+        ("dim_stop", "stop_key"),
+        ("dim_bus", "bus_key"),
+        ("dim_driver", "driver_key"),
+    ]
+    for tbl, pk in small_tables:
+        with psycopg2.connect(url, connect_timeout=20) as c, c.cursor() as cur:
+            cur.execute(f"SELECT * FROM dw.{tbl} ORDER BY {pk}")
+            cols = [d[0] for d in cur.description]
+            df = pd.DataFrame(cur.fetchall(), columns=cols)
+        df.to_csv(os.path.join(out_dir, f"{tbl}.csv"), index=False, encoding="utf-8")
+
+    # Export fact_trip and fact_stop_arrival in compact chunks so slow networks never stall
+    for tbl, pk, batch in [("fact_trip", "trip_key", 1500), ("fact_stop_arrival", "arrival_key", 3000)]:
+        with psycopg2.connect(url, connect_timeout=20) as c, c.cursor() as cur:
+            cur.execute(f"SELECT COALESCE(MIN({pk}), 1), COALESCE(MAX({pk}), 0) FROM dw.{tbl}")
+            lo_id, hi_id = cur.fetchone()
+        ranges = [(lo, min(lo + batch - 1, hi_id)) for lo in range(lo_id, hi_id + 1, batch)]
+
+        def fetch_fact_chunk(rg):
+            with psycopg2.connect(url, connect_timeout=20) as c, c.cursor() as cur:
+                cur.execute(f"SELECT * FROM dw.{tbl} WHERE {pk} BETWEEN %s AND %s ORDER BY {pk}", rg)
+                cols = [d[0] for d in cur.description]
+                return pd.DataFrame(cur.fetchall(), columns=cols)
+
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            chunks = [c for c in ex.map(fetch_fact_chunk, ranges) if not c.empty]
+        df = pd.concat(chunks, ignore_index=True) if chunks else pd.DataFrame()
+        df.to_csv(os.path.join(out_dir, f"{tbl}.csv"), index=False, encoding="utf-8")
+
+    print(f"Exported all 8 dw tables to {os.path.abspath(out_dir)}\\*.csv (Power BI fallback ready).")
+
+
 # =====================================================================
 # MAIN ENTRYPOINT
 # =====================================================================
@@ -933,6 +972,8 @@ def main():
     parser = argparse.ArgumentParser(description="UET Transport DW ETL pipeline")
     parser.add_argument("--full-refresh", action="store_true",
                         help="Truncate fact tables & reset watermark before loading")
+    parser.add_argument("--export-csv", action="store_true",
+                        help="Export dw star-schema tables to dw_export/*.csv for Power BI fallback")
     args = parser.parse_args()
 
     url = load_database_url()
@@ -1017,6 +1058,8 @@ def main():
                 }
                 print_dq_report(cur, stats)
             conn.commit()
+            if args.export_csv:
+                export_dw_to_csv(url)
         except Exception as exc:
             conn.rollback()
             with conn.cursor() as cur:
