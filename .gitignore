@@ -23,3 +23,4 @@ driver_pins*.csv
 *pins*.csv
 
 .agents/
+*.log

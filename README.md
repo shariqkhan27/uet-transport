@@ -28,3 +28,7 @@ Database: Supabase (PostgreSQL) with Row Level Security; the website can only re
 
 ## Step 8 - data warehouse
 - `step8_dw_schema.sql` : Kimball star schema in schema `dw` (6 dimensions + 2 fact tables + read-only `powerbi_reader` role)
+
+## Step 9 - ETL pipeline
+- `etl.py` : Extract (Postgres OLTP + `uet_routes.csv`), Transform (cleaning, deduplication, SCD2, missing times), Load (incremental watermark via `dw.etl_log`) + Data Quality report
+- `run_etl.bat` : Windows Task Scheduler wrapper for nightly ETL runs
