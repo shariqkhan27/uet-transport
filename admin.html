@@ -237,6 +237,45 @@
   .alert-item strong { display: block; font-size: 13px; }
   .alert-item p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 
+  /* ===== Notifications Dropdown ===== */
+  .notif-wrap { position: relative; }
+  .notif-btn { position: relative; }
+  .notif-badge {
+    position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px;
+    padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff;
+    font-size: 10.5px; font-weight: 800; display: none; place-items: center;
+    box-shadow: 0 2px 6px rgba(220,38,38,.45);
+  }
+  .notif-badge.show { display: grid; }
+  .notif-panel {
+    position: absolute; top: calc(100% + 8px); right: 0; width: 340px; max-width: 90vw;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: var(--shadow-md); z-index: 600; display: none; overflow: hidden;
+  }
+  .notif-panel.open { display: block; }
+  .notif-head {
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .notif-head strong { font-size: 13.5px; }
+  .notif-list { max-height: 360px; overflow-y: auto; padding: 8px; }
+  .notif-item {
+    display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px;
+    border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2);
+    margin-bottom: 6px;
+  }
+  .notif-item.unread { border-left: 3.5px solid var(--accent); background: var(--accent-soft); }
+  .notif-item.urgent { border-left: 3.5px solid var(--red); }
+  .notif-item.warn   { border-left: 3.5px solid var(--amber); }
+  .notif-item .n-body { flex: 1; min-width: 0; }
+  .notif-item strong { display: block; font-size: 12.5px; }
+  .notif-item p { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
+  .notif-del {
+    background: transparent; border: 0; color: var(--muted); cursor: pointer;
+    font-size: 13px; padding: 2px 5px; border-radius: 6px;
+  }
+  .notif-del:hover { background: var(--red-soft); color: var(--red); }
+
   /* ===== Modal ===== */
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(2,6,23,.6); z-index: 900;
@@ -336,6 +375,20 @@
       </div>
       <div class="topbar-right">
         <span id="lastSync" style="font-size:12px;color:var(--muted);">Syncing…</span>
+        <div class="notif-wrap">
+          <button class="btn sm notif-btn" id="notifBtn" title="Alerts & Notifications">
+            🔔 <span class="notif-badge" id="notifBadge">0</span>
+          </button>
+          <div class="notif-panel" id="notifPanel">
+            <div class="notif-head">
+              <strong>🔔 Smart Alerts</strong>
+              <button class="btn sm" id="clearAllNotifBtn">Clear All</button>
+            </div>
+            <div class="notif-list" id="notifList">
+              <div class="empty">No alerts.</div>
+            </div>
+          </div>
+        </div>
         <button class="btn sm" id="refreshBtn">↻ Refresh</button>
         <button class="btn sm" id="themeBtn" title="Toggle Dark/Light Mode">🌙 Dark</button>
         <button class="btn sm" id="changePassBtn">🔑 Password</button>
@@ -607,6 +660,13 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 let adminPassword = sessionStorage.getItem("uet_admin_pw") || "";
 let state = { buses: [], routes: [], drivers: [], live: [], trips: [], announcements: [] };
 let map = null, markers = {}, routeChart = null, statusChart = null, pollTimer = null;
+let currentAlerts = [];
+let readAlerts = new Set(JSON.parse(localStorage.getItem("uet_read_alerts") || "[]"));
+let deletedAlerts = new Set(JSON.parse(localStorage.getItem("uet_del_alerts") || "[]"));
+const saveAlertPrefs = () => {
+  localStorage.setItem("uet_read_alerts", JSON.stringify([...readAlerts]));
+  localStorage.setItem("uet_del_alerts", JSON.stringify([...deletedAlerts]));
+};
 
 // ----- Toast -----
 function toast(msg, type = "ok") {
@@ -801,10 +861,16 @@ function renderOverview() {
     const ageMin = p.updated_at ? (now - new Date(p.updated_at).getTime()) / 60000 : 0;
 
     if (spd > OVERSPEED_KMH) {
-      alerts.push({ level: "urgent", title: `Overspeed: ${busNum}`, desc: `Travelling at ${spd.toFixed(1)} km/h (limit ${OVERSPEED_KMH} km/h).` });
+      const id = `speed:${p.bus_id}`;
+      if (!deletedAlerts.has(id)) {
+        alerts.push({ id, level: "urgent", title: `Overspeed: ${busNum}`, desc: `Travelling at ${spd.toFixed(1)} km/h (limit ${OVERSPEED_KMH} km/h).` });
+      }
     }
     if (ageMin > STALE_GPS_MIN) {
-      alerts.push({ level: "warn", title: `Stale GPS: ${busNum}`, desc: `No GPS update for ${Math.round(ageMin)} minutes.` });
+      const id = `stale:${p.bus_id}`;
+      if (!deletedAlerts.has(id)) {
+        alerts.push({ id, level: "warn", title: `Stale GPS: ${busNum}`, desc: `No GPS update for ${Math.round(ageMin)} minutes.` });
+      }
     }
 
     if (map && p.lat != null && p.lon != null) {
@@ -822,13 +888,12 @@ function renderOverview() {
     if (!seenBusIds.has(Number(id))) { map.removeLayer(markers[id]); delete markers[id]; }
   });
 
-  $("kpiAlerts").textContent = alerts.length;
-  const badge = $("alertCountBadge");
-  badge.textContent = alerts.length;
-  badge.style.display = alerts.length ? "inline-block" : "none";
+  currentAlerts = alerts;
+  renderNotifications();
 
+  $("kpiAlerts").textContent = alerts.length;
   $("alertsList").innerHTML = alerts.length
-    ? alerts.map(a => `<div class="alert-item ${a.level}"><div><strong>${esc(a.title)}</strong><p>${esc(a.desc)}</p></div></div>`).join("")
+    ? alerts.map(a => `<div class="alert-item ${a.level}"><div style="flex:1"><strong>${esc(a.title)}</strong><p>${esc(a.desc)}</p></div><button class="notif-del" title="Delete alert" onclick="deleteAlert('${esc(a.id)}')">✕</button></div>`).join("")
     : `<div class="empty">✅ No active alerts. Fleet operating normally.</div>`;
 
   // Running trips table
@@ -1179,6 +1244,59 @@ $("changePassBtn").onclick = () => {
     } catch (err) { toast(err.message, "err"); }
   };
 };
+
+// ----- Notifications Bell (Auto Mark-as-Read + Delete) -----
+function renderNotifications() {
+  const unread = currentAlerts.filter(a => !readAlerts.has(a.id)).length;
+  const nb = $("notifBadge");
+  nb.textContent = unread;
+  nb.classList.toggle("show", unread > 0);
+
+  const sbBadge = $("alertCountBadge");
+  sbBadge.textContent = unread;
+  sbBadge.style.display = unread > 0 ? "inline-block" : "none";
+
+  $("notifList").innerHTML = currentAlerts.length
+    ? currentAlerts.map(a => `
+        <div class="notif-item ${a.level} ${readAlerts.has(a.id) ? '' : 'unread'}">
+          <div class="n-body">
+            <strong>${esc(a.title)}</strong>
+            <p>${esc(a.desc)}</p>
+          </div>
+          <button class="notif-del" title="Delete" onclick="deleteAlert('${esc(a.id)}')">✕</button>
+        </div>`).join("")
+    : `<div class="empty">✅ No alerts right now.</div>`;
+}
+
+window.deleteAlert = (id) => {
+  deletedAlerts.add(id);
+  readAlerts.add(id);
+  saveAlertPrefs();
+  renderOverview();
+};
+
+$("clearAllNotifBtn").onclick = () => {
+  currentAlerts.forEach(a => { deletedAlerts.add(a.id); readAlerts.add(a.id); });
+  saveAlertPrefs();
+  renderOverview();
+};
+
+$("notifBtn").onclick = (e) => {
+  e.stopPropagation();
+  const panel = $("notifPanel");
+  const opening = !panel.classList.contains("open");
+  panel.classList.toggle("open", opening);
+  if (opening && currentAlerts.length) {
+    currentAlerts.forEach(a => readAlerts.add(a.id));
+    saveAlertPrefs();
+    renderNotifications();
+  }
+};
+document.addEventListener("click", e => {
+  if (!$("notifPanel").contains(e.target) && e.target !== $("notifBtn")) {
+    $("notifPanel").classList.remove("open");
+  }
+});
 
 // ----- Import WhatsApp Stop Coordinates -----
 $("copyCollectorBtn").onclick = async () => {
