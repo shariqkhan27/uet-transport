@@ -122,7 +122,7 @@ as $$
 begin
   perform public._verify_admin(p_password);
   return query
-  select d.driver_id, d.driver_name, d.phone, (d.pin_hash is not null) as has_pin
+  select d.driver_id, d.full_name as driver_name, d.phone, (d.pin_hash is not null) as has_pin
   from public.drivers d
   order by d.driver_id;
 end $$;
@@ -153,14 +153,14 @@ begin
   end if;
 
   if p_driver_id is null then
-    insert into public.drivers (driver_name, phone, pin_hash)
+    insert into public.drivers (full_name, phone, pin_hash)
     values (trim(p_name), nullif(trim(coalesce(p_phone, '')), ''), v_hash)
     returning driver_id into v_id;
   else
     update public.drivers
-       set driver_name = trim(p_name),
-           phone       = nullif(trim(coalesce(p_phone, '')), ''),
-           pin_hash    = coalesce(v_hash, pin_hash)
+       set full_name = trim(p_name),
+           phone     = nullif(trim(coalesce(p_phone, '')), ''),
+           pin_hash  = coalesce(v_hash, pin_hash)
      where driver_id = p_driver_id
     returning driver_id into v_id;
     if v_id is null then
