@@ -690,6 +690,29 @@
     letter-spacing: .03em;
   }
 
+  /* Live Announcements Banner */
+  #annBanner { padding: 8px 12px 0; display: none; flex-direction: column; gap: 6px; }
+  #annBanner.show { display: flex; }
+  .ann-card {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 9px 11px; border-radius: 10px; font-size: 12.5px; line-height: 1.35;
+    border: 1px solid var(--border); background: var(--accent-soft); color: #1e3a8a;
+  }
+  .ann-card.warning { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+  .ann-card.urgent  { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+  .ann-card .ann-body { flex: 1; min-width: 0; }
+  .ann-card strong { display: inline; font-weight: 700; }
+  .ann-card .ann-route {
+    display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700; background: rgba(15,23,42,.1);
+  }
+  .ann-card p { margin: 2px 0 0; opacity: .9; }
+  .ann-close {
+    background: transparent; border: 0; color: inherit; opacity: .65;
+    cursor: pointer; font-size: 13px; padding: 0 3px; line-height: 1;
+  }
+  .ann-close:hover { opacity: 1; }
+
   /* Nicer Leaflet Popups */
   .leaflet-popup-content-wrapper {
     border-radius: 12px;
@@ -756,6 +779,8 @@
       <div class="kpi"><b id="kpiRoutes">–</b><span>Routes</span></div>
       <div class="kpi"><b id="kpiStops">–</b><span>Stops</span></div>
     </div>
+
+    <div id="annBanner" aria-live="polite"></div>
 
     <div class="controls">
       <div class="search-wrap">
@@ -1261,11 +1286,41 @@ $("btnLayer").onclick = () => {
   tiles[tileIdx].addTo(map);
 };
 
+// ----- live announcements from admin -----
+const dismissedAnn = new Set(JSON.parse(sessionStorage.getItem("uet_dismissed_ann") || "[]"));
+window.dismissAnn = id => {
+  dismissedAnn.add(id);
+  sessionStorage.setItem("uet_dismissed_ann", JSON.stringify([...dismissedAnn]));
+  loadAnnouncements();
+};
+async function loadAnnouncements() {
+  try {
+    const rows = await api("announcements?select=announcement_id,title,message,severity,route_code&is_active=eq.true&order=created_at.desc&limit=5");
+    const visible = (rows || []).filter(a => !dismissedAnn.has(a.announcement_id));
+    const el = $("annBanner");
+    if (!visible.length) { el.className = ""; el.innerHTML = ""; return; }
+    el.className = "show";
+    el.innerHTML = visible.map(a => {
+      const icon = a.severity === "urgent" ? "🚨" : (a.severity === "warning" ? "⚠️" : "📢");
+      return `<div class="ann-card ${esc(a.severity || 'info')}">
+        <span>${icon}</span>
+        <div class="ann-body">
+          <strong>${esc(a.title)}</strong>${a.route_code ? `<span class="ann-route">${esc(a.route_code)}</span>` : ""}
+          <p>${esc(a.message)}</p>
+        </div>
+        <button class="ann-close" title="Dismiss" onclick="dismissAnn(${a.announcement_id})">✕</button>
+      </div>`;
+    }).join("");
+  } catch { /* ignore if announcements table not set up */ }
+}
+
 // ----- start -----
 loadStatic()
   .then(() => {
     refresh();
+    loadAnnouncements();
     setInterval(refresh, REFRESH_MS);
+    setInterval(loadAnnouncements, 15000);
   })
   .catch(e => setStatus(hint(e), "err"));
 </script>
