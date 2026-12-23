@@ -833,6 +833,18 @@ function km(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
+function formatAgo(sec) {
+  if (sec < 60) return `${sec}s ago`;
+  const mins = Math.floor(sec / 60);
+  const remSec = sec % 60;
+  if (mins < 60) return remSec > 0 ? `${mins}m ${remSec}s ago` : `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  const remMin = mins % 60;
+  if (hrs < 24) return remMin > 0 ? `${hrs}h ${remMin}m ago` : `${hrs}h ago`;
+  const days = Math.floor(hrs / 24);
+  return `${days}d ${hrs % 24}h ago`;
+}
+
 // ----- state -----
 const routes = {};        // route_id -> {id, code, first, last, morningStart, color, stops:[{name,time,pt}], line, stopLayer}
 const busInfo = {};       // bus_id -> {number, route_id}
@@ -1066,7 +1078,7 @@ function renderBuses() {
         `<div class="pop-stat"><span>ETA</span><b>${eta ? "~" + eta + " min" : "–"}</b></div>` +
         `<div class="pop-stat"><span>Speed</span><b>${speed} km/h</b></div>` +
       `</div>` +
-      `<div style="margin-top:6px;font-size:11px;color:#64748b">${stale ? "⚠ Signal lost · " : ""}Updated ${ageSec}s ago</div>`
+      `<div style="margin-top:6px;font-size:11px;color:#64748b">${stale ? "⚠ Signal lost · " : ""}Updated ${formatAgo(ageSec)}</div>`
     );
 
     cards.push({
@@ -1086,7 +1098,7 @@ function renderBuses() {
           </div>
           <div class="card-meta">
             <span>${stale ? '<span class="warn-tag">⚠ Signal lost</span> · ' : ""}${speed} km/h</span>
-            <span>${ageSec}s ago</span>
+            <span>${formatAgo(ageSec)}</span>
           </div>
         </div>`
     });
