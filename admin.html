@@ -427,21 +427,12 @@
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-head">
-              <h3>🗺️ Live Fleet Map</h3>
-              <span class="pill green" id="mapLiveCount">0 live</span>
-            </div>
-            <div id="liveMap"></div>
+        <div class="card">
+          <div class="card-head">
+            <h3>🗺️ Live Fleet Map</h3>
+            <span class="pill green" id="mapLiveCount">0 live</span>
           </div>
-          <div class="card">
-            <div class="card-head">
-              <h3>🚨 Smart Alerts</h3>
-              <span style="font-size:12px;color:var(--muted);">Auto-checked every 5s</span>
-            </div>
-            <div id="alertsList"><div class="empty">No active alerts. Fleet operating normally.</div></div>
-          </div>
+          <div id="liveMap"></div>
         </div>
 
         <div class="card">
@@ -890,11 +881,7 @@ function renderOverview() {
 
   currentAlerts = alerts;
   renderNotifications();
-
   $("kpiAlerts").textContent = alerts.length;
-  $("alertsList").innerHTML = alerts.length
-    ? alerts.map(a => `<div class="alert-item ${a.level}"><div style="flex:1"><strong>${esc(a.title)}</strong><p>${esc(a.desc)}</p></div><button class="notif-del" title="Delete alert" onclick="deleteAlert('${esc(a.id)}')">✕</button></div>`).join("")
-    : `<div class="empty">✅ No active alerts. Fleet operating normally.</div>`;
 
   // Running trips table
   $("runningTripsBody").innerHTML = running.length ? running.map(t => {
