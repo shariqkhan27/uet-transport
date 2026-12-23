@@ -122,7 +122,7 @@ as $$
 begin
   perform public._verify_admin(p_password);
   return query
-  select d.driver_id, d.full_name as driver_name, d.phone, (d.pin_hash is not null) as has_pin
+  select d.driver_id::int, d.full_name::text, d.phone::text, (d.pin_hash is not null)::boolean
   from public.drivers d
   order by d.driver_id;
 end $$;

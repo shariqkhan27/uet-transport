@@ -623,11 +623,17 @@ function onGpsPosition(pos) {
   const c = pos.coords;
   const now = Date.now();
 
-  let speedKmh = (c.speed != null && c.speed >= 0) ? c.speed * 3.6 : null;
+  let speedKmh = (c.speed != null && !Number.isNaN(c.speed) && c.speed >= 0) ? c.speed * 3.6 : null;
   if (speedKmh === null && prevFix) {
-    const distKm = km([prevFix.lat, prevFix.lon], [c.latitude, c.longitude]);
-    const dtHours = (now - prevFix.fixedAt) / 3600000;
-    speedKmh = (dtHours > 0 && distKm >= 0.004) ? Math.min(distKm / dtHours, 120) : 0;
+    const dtSec = (now - prevFix.fixedAt) / 1000;
+    const distM = km([prevFix.lat, prevFix.lon], [c.latitude, c.longitude]) * 1000;
+    const accOk = (c.accuracy || 999) <= 60 && (prevFix.acc || 999) <= 60;
+    const minMoveM = Math.max(15, (c.accuracy || 0) * 0.8);
+    if (accOk && dtSec >= 2 && distM >= minMoveM) {
+      speedKmh = Math.min((distM / 1000) / (dtSec / 3600), 100);
+    } else {
+      speedKmh = 0;
+    }
   }
   speedKmh = Math.round((speedKmh || 0) * 10) / 10;
 
