@@ -595,6 +595,8 @@ function setControlsRunning(running) {
 }
 
 // ----- Geolocation watchPosition + 5 s throttled sender -----
+let statusTimerId = null;
+
 function startGpsWatch() {
   watchId = navigator.geolocation.watchPosition(onGpsPosition, onGpsError, {
     enableHighAccuracy: true,
@@ -602,6 +604,7 @@ function startGpsWatch() {
     timeout: 15000
   });
   timerId = setInterval(maybeSend, 1000);
+  statusTimerId = setInterval(checkTripClosedByAdmin, 5000);
 }
 
 function stopGpsWatch() {
@@ -613,10 +616,34 @@ function stopGpsWatch() {
     clearInterval(timerId);
     timerId = null;
   }
+  if (statusTimerId !== null) {
+    clearInterval(statusTimerId);
+    statusTimerId = null;
+  }
   tripId    = null;
   activePin = null;
   latestFix = null;
   hasUnsent = false;
+}
+
+async function checkTripClosedByAdmin() {
+  if (tripId === null || !navigator.onLine) return;
+  const currentTripId = tripId;
+  try {
+    const rows = await supabase(`trips?select=status&trip_id=eq.${currentTripId}&limit=1`);
+    const st = rows?.[0]?.status;
+    if (st && st !== "running" && tripId === currentTripId) {
+      stopGpsWatch();
+      await releaseWakeLock();
+      setControlsRunning(false);
+      const label = st === "cancelled" ? "Cancelled by Admin" : "Completed by Admin";
+      const tone  = st === "cancelled" ? "err" : "warn";
+      const note  = `Trip #${currentTripId} was ${st} by the Admin. GPS tracking has been stopped.`;
+      setStatus(label, tone, note);
+      if (navigator.vibrate) navigator.vibrate([250, 120, 250]);
+      alert(note);
+    }
+  } catch { /* ignore transient network errors */ }
 }
 
 function onGpsPosition(pos) {
@@ -700,7 +727,8 @@ async function maybeSend() {
     if (!navigator.onLine || String(e.message).includes("Failed to fetch")) {
       setStatus("Offline – Retrying", "warn", "Connection dropped. Keeping last GPS position and retrying every 5 s…");
     } else {
-      setStatus("Send Error", "err", explainError(e));
+      await checkTripClosedByAdmin();
+      if (tripId !== null) setStatus("Send Error", "err", explainError(e));
     }
   } finally {
     sending = false;
