@@ -3,137 +3,389 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UET Bus Tracker – Driver</title>
+<title>UET Transit – Driver GPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --bg: #eef2f7;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --muted: #64748b;
+    --navy: #0f172a;
+    --accent: #2563eb;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, .06);
+    --shadow-md: 0 10px 30px rgba(15, 23, 42, .10);
+  }
+
   * { box-sizing: border-box; }
+
   body {
     margin: 0;
-    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: #f3f4f6;
-    color: #111827;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font: 15px/1.45 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 100%);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 480px; margin: 0 auto; padding: 16px; }
-  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-  h1 { font-size: 22px; margin: 0; }
-  header a { font-size: 14px; color: #2563eb; text-decoration: none; font-weight: 600; }
+
+  .top-bar {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 16px 16px 42px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, .18);
+  }
+
+  .top-inner {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .22);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+  }
+
+  .brand h1 {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, .75);
+    font-weight: 500;
+  }
+
+  .nav-pill {
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .22);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .15s;
+  }
+  .nav-pill:hover { background: rgba(255, 255, 255, .24); }
+
+  .wrap {
+    max-width: 480px;
+    margin: -28px auto 28px;
+    padding: 0 14px;
+  }
 
   .card {
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 12px;
-    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-md);
   }
-  label { display: block; font-size: 14px; font-weight: 600; color: #374151; margin: 12px 0 5px; }
-  label:first-child { margin-top: 0; }
+
+  .card-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin: 14px 0 6px;
+  }
+  label.first { margin-top: 0; }
+
   select, input {
     width: 100%;
-    padding: 13px 12px;
-    font: 17px system-ui, sans-serif;
-    border: 1px solid #d1d5db;
-    border-radius: 10px;
-    background: #fff;
-    color: #111827;
+    padding: 12px 13px;
+    font: 15px "Inter", system-ui, sans-serif;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
   }
-  select:disabled, input:disabled { background: #f3f4f6; color: #6b7280; }
+  select:focus, input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .14);
+  }
+  select:disabled, input:disabled {
+    background: var(--surface-2);
+    color: var(--muted);
+    cursor: not-allowed;
+  }
 
-  .btns { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
-  button {
+  .pin-wrap {
+    position: relative;
+  }
+  .pin-wrap input { padding-right: 64px; }
+  .pin-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: var(--bg);
+    color: #334155;
+    font: 600 12px "Inter", system-ui, sans-serif;
+    padding: 6px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    width: auto;
+  }
+
+  /* Segmented Morning / Afternoon control */
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+  }
+  .seg button {
+    padding: 11px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font: 600 13.5px "Inter", system-ui, sans-serif;
+    cursor: pointer;
+    transition: all .15s ease;
+    box-shadow: none;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--navy);
+    box-shadow: var(--shadow-sm);
+  }
+  .seg button:disabled { opacity: .6; cursor: not-allowed; }
+
+  .cta-wrap { margin-top: 18px; }
+  .cta {
     width: 100%;
-    padding: 16px;
-    font: 700 18px system-ui, sans-serif;
+    padding: 15px 16px;
+    font: 700 16px "Inter", system-ui, sans-serif;
     border: 0;
     border-radius: 12px;
     color: #fff;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform .1s, opacity .15s, box-shadow .15s;
   }
-  button:disabled { opacity: .45; cursor: default; }
-  #startBtn { background: #16a34a; }
-  #endBtn   { background: #dc2626; }
-  .hidden   { display: none !important; }
+  .cta:active { transform: scale(.99); }
+  .cta:disabled { opacity: .5; cursor: default; }
+  #startBtn {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    box-shadow: 0 6px 16px rgba(22, 163, 74, .28);
+  }
+  #endBtn {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    box-shadow: 0 6px 16px rgba(220, 38, 38, .26);
+  }
+  .hidden { display: none !important; }
 
-  .status-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  /* Status Banner */
+  .status-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   .badge {
-    display: inline-block;
-    padding: 5px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
     border-radius: 999px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
-    background: #e5e7eb;
-    color: #374151;
+    background: var(--bg);
+    color: #334155;
   }
-  .badge.live { background: #dcfce7; color: #166534; }
-  .badge.warn { background: #fef3c7; color: #92400e; }
-  .badge.err  { background: #fee2e2; color: #991b1b; }
-  #wakeInfo   { font-size: 12.5px; color: #6b7280; }
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #94a3b8;
+  }
+  .badge.live { background: var(--green-soft); color: #166534; }
+  .badge.live .badge-dot {
+    background: var(--green);
+    animation: pulse 1.8s infinite;
+  }
+  .badge.warn { background: var(--amber-soft); color: #92400e; }
+  .badge.warn .badge-dot { background: var(--amber); }
+  .badge.err { background: var(--red-soft); color: #991b1b; }
+  .badge.err .badge-dot { background: var(--red); }
 
-  #msg { margin-top: 10px; font-size: 14.5px; color: #374151; }
-  #msg.err  { color: #b91c1c; font-weight: 600; }
-  #msg.warn { color: #92400e; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, .6); }
+    70% { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+  }
 
-  .grid {
+  #wakeInfo {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  #msg {
+    margin-top: 10px;
+    font-size: 13.5px;
+    color: #475569;
+    line-height: 1.45;
+  }
+  #msg.err { color: #b91c1c; font-weight: 600; }
+  #msg.warn { color: #92400e; font-weight: 500; }
+
+  .stats-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-top: 12px;
+    margin-top: 14px;
   }
-  .stat { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 12px; }
-  .stat span { display: block; font-size: 12.5px; color: #6b7280; }
-  .stat b { display: block; font-size: 19px; margin-top: 2px; color: #111827; }
-  .foot { font-size: 13px; color: #6b7280; text-align: center; margin-top: 8px; }
+  .stat {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .stat span {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .stat b {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 3px;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .foot {
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+    padding: 4px 10px;
+    line-height: 1.5;
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>🚌 UET Driver GPS</h1>
-    <a href="index.html">Student Map →</a>
-  </header>
+<div class="top-bar">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="logo-badge">🚌</div>
+      <div>
+        <h1>UET Transit</h1>
+        <p>Driver GPS Console</p>
+      </div>
+    </div>
+    <a class="nav-pill" href="index.html">Live Map →</a>
+  </div>
+</div>
 
+<div class="wrap">
   <div class="card">
-    <label for="busSelect">Bus Number</label>
+    <div class="card-label">1. Trip Setup</div>
+
+    <label class="first" for="busSelect">Bus &amp; Route</label>
     <select id="busSelect"><option value="">Loading buses…</option></select>
 
     <label for="pinInput">Driver PIN</label>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Enter PIN (demo: 1234)">
+    <div class="pin-wrap">
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Enter PIN (demo: 1234)">
+      <button type="button" class="pin-toggle" id="pinToggle">Show</button>
+    </div>
 
-    <label for="dirSelect">Direction</label>
-    <select id="dirSelect">
-      <option value="morning">Morning (To UET)</option>
-      <option value="afternoon">Afternoon (From UET)</option>
-    </select>
+    <label>Trip Direction</label>
+    <div class="seg" role="group" aria-label="Trip direction">
+      <button type="button" id="dirMorning" data-dir="morning">🌅 Morning (To UET)</button>
+      <button type="button" id="dirAfternoon" data-dir="afternoon">🌇 Afternoon (From UET)</button>
+    </div>
 
-    <div class="btns">
-      <button id="startBtn">▶ Start Trip</button>
-      <button id="endBtn" class="hidden">■ End Trip</button>
+    <div class="cta-wrap">
+      <button id="startBtn" class="cta" type="button">▶ Start Trip</button>
+      <button id="endBtn" class="cta hidden" type="button">■ End Trip</button>
     </div>
   </div>
 
   <div class="card">
-    <div class="status-row">
-      <span id="badge" class="badge">Idle</span>
+    <div class="card-label">2. Live Telemetry</div>
+    <div class="status-head">
+      <span id="badge" class="badge"><span class="badge-dot"></span><span id="badgeLabel">Idle</span></span>
       <span id="wakeInfo"></span>
     </div>
-    <div id="msg">Select your bus, enter PIN, and tap Start Trip.</div>
+    <div id="msg">Select your bus, enter PIN, and tap Start Trip to broadcast your live location to students.</div>
 
-    <div class="grid">
-      <div class="stat"><span>Last sent</span><b id="lastSent">–</b></div>
-      <div class="stat"><span>Accuracy</span><b id="accuracy">–</b></div>
+    <div class="stats-grid">
+      <div class="stat"><span>Last Sent</span><b id="lastSent">–</b></div>
+      <div class="stat"><span>GPS Accuracy</span><b id="accuracy">–</b></div>
       <div class="stat"><span>Speed</span><b id="speed">–</b></div>
-      <div class="stat"><span>Pings sent</span><b id="pingCount">0</b></div>
+      <div class="stat"><span>Pings Sent</span><b id="pingCount">0</b></div>
     </div>
   </div>
 
-  <div class="foot" id="coordsInfo">Keep this page open while driving. Geolocation requires HTTPS.</div>
+  <div class="foot" id="coordsInfo">Keep this page open while driving. Phone GPS requires HTTPS (use your Vercel link).</div>
 </div>
 
 <script>
-// ===== CONFIG: paste your values here =====
+// ===== CONFIG =====
 const SUPABASE_URL = "https://svsinsyctdptbbznwzww.supabase.co";
 const SUPABASE_KEY = "sb_publishable_8WERt4JTSU0ivud_0H90Cw_P3bBd1Dz"; // sb_publishable_... (NEVER the secret key)
 const PING_MS      = 5000;                                             // send a ping at most every 5 s
-// ==========================================
+// ==================
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -164,7 +416,7 @@ async function supabase(path, body) {
 }
 
 function setStatus(badgeText, tone, message) {
-  $("badge").textContent = badgeText;
+  $("badgeLabel").textContent = badgeText;
   $("badge").className = "badge" + (tone ? " " + tone : "");
   if (message !== undefined) {
     $("msg").textContent = message;
@@ -184,37 +436,52 @@ function explainError(e) {
 }
 
 // ----- State -----
+let selectedDir   = new Date().getHours() < 12 ? "morning" : "afternoon";
 let tripId        = null;
 let activePin     = null;
 let watchId       = null;
 let timerId       = null;
 let wakeLock      = null;
-let latestFix     = null;   // { lat, lon, acc, speedKmh, fixedAt }
-let prevFix       = null;   // previous GPS fix for fallback speed calculation
-let hasUnsent     = false;  // true when latestFix has not been sent yet (e.g. while offline)
+let latestFix     = null;
+let prevFix       = null;
+let hasUnsent     = false;
 let sending       = false;
 let lastSentMs    = 0;
 let lastAttemptMs = 0;
 let pingsSent     = 0;
+
+function setDirection(dir) {
+  selectedDir = dir;
+  $("dirMorning").classList.toggle("active", dir === "morning");
+  $("dirAfternoon").classList.toggle("active", dir === "afternoon");
+}
+$("dirMorning").onclick = () => setDirection("morning");
+$("dirAfternoon").onclick = () => setDirection("afternoon");
+setDirection(selectedDir);
+
+$("pinToggle").onclick = () => {
+  const inp = $("pinInput");
+  const show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  $("pinToggle").textContent = show ? "Hide" : "Show";
+};
 
 // ----- Load buses dropdown from public.buses -----
 async function loadBuses() {
   if (!window.isSecureContext) {
     setStatus("HTTPS Required", "warn", "Phone GPS only works on HTTPS (or localhost). Open your Vercel https:// link on your phone.");
   }
-  $("dirSelect").value = new Date().getHours() < 12 ? "morning" : "afternoon";
-
   const rows = await supabase("buses?select=bus_number,status,route_assignments(routes(route_code,first_stop))&order=bus_number");
   const active = rows.filter(b => !b.status || b.status === "active");
-  $("busSelect").innerHTML = `<option value="">– Select bus –</option>` + active.map(b => {
+  $("busSelect").innerHTML = `<option value="">– Select your bus –</option>` + active.map(b => {
     const rel = Array.isArray(b.route_assignments) ? b.route_assignments[0] : b.route_assignments;
     const r = rel?.routes;
-    const label = r ? `${b.bus_number} – ${r.route_code} (${r.first_stop})` : b.bus_number;
+    const label = r ? `${b.bus_number} · ${r.route_code} (${r.first_stop})` : b.bus_number;
     return `<option value="${esc(b.bus_number)}">${esc(label)}</option>`;
   }).join("");
 }
 
-// ----- Wake Lock API (keeps phone screen awake during trip) -----
+// ----- Wake Lock API -----
 async function acquireWakeLock() {
   if (!("wakeLock" in navigator)) {
     $("wakeInfo").textContent = "";
@@ -247,7 +514,6 @@ document.addEventListener("visibilitychange", () => {
 $("startBtn").onclick = async () => {
   const bus = $("busSelect").value;
   const pin = $("pinInput").value.trim();
-  const dir = $("dirSelect").value;
 
   if (!bus) return setStatus("Idle", "err", "Please select your bus number.");
   if (!pin) return setStatus("Idle", "err", "Please enter your driver PIN.");
@@ -262,7 +528,7 @@ $("startBtn").onclick = async () => {
     const id = await supabase("rpc/driver_start_trip", {
       p_bus_number: bus,
       p_pin: pin,
-      p_direction: dir
+      p_direction: selectedDir
     });
     tripId        = id;
     activePin     = pin;
@@ -320,9 +586,10 @@ $("endBtn").onclick = async () => {
 };
 
 function setControlsRunning(running) {
-  $("busSelect").disabled = running;
-  $("pinInput").disabled  = running;
-  $("dirSelect").disabled = running;
+  $("busSelect").disabled    = running;
+  $("pinInput").disabled     = running;
+  $("dirMorning").disabled   = running;
+  $("dirAfternoon").disabled = running;
   $("startBtn").classList.toggle("hidden", running);
   $("endBtn").classList.toggle("hidden", !running);
 }
@@ -334,7 +601,6 @@ function startGpsWatch() {
     maximumAge: 0,
     timeout: 15000
   });
-  // Tick every 1 s, but maybeSend() enforces >= PING_MS (5 s) between pings & retries
   timerId = setInterval(maybeSend, 1000);
 }
 
@@ -357,23 +623,15 @@ function onGpsPosition(pos) {
   const c = pos.coords;
   const now = Date.now();
 
-  // Browser gives speed in m/s (or null). Convert to km/h, or estimate from previous fix.
   let speedKmh = (c.speed != null && c.speed >= 0) ? c.speed * 3.6 : null;
   if (speedKmh === null && prevFix) {
     const distKm = km([prevFix.lat, prevFix.lon], [c.latitude, c.longitude]);
     const dtHours = (now - prevFix.fixedAt) / 3600000;
-    // Ignore tiny GPS jitter smaller than 4 meters so a stationary phone reads 0 km/h
     speedKmh = (dtHours > 0 && distKm >= 0.004) ? Math.min(distKm / dtHours, 120) : 0;
   }
   speedKmh = Math.round((speedKmh || 0) * 10) / 10;
 
-  latestFix = {
-    lat: c.latitude,
-    lon: c.longitude,
-    acc: c.accuracy,
-    speedKmh,
-    fixedAt: now
-  };
+  latestFix = { lat: c.latitude, lon: c.longitude, acc: c.accuracy, speedKmh, fixedAt: now };
   prevFix = latestFix;
   hasUnsent = true;
 
@@ -385,15 +643,12 @@ function onGpsPosition(pos) {
 }
 
 function onGpsError(err) {
-  if (err.code === 1) { // PERMISSION_DENIED
-    setStatus("Permission Denied", "err",
-      "Location access was denied. Allow Location permission in your browser settings, then reload.");
-  } else if (err.code === 2) { // POSITION_UNAVAILABLE
-    setStatus("No GPS Signal", "warn",
-      "GPS position unavailable. Make sure phone Location is ON and step outdoors. Retrying…");
-  } else if (err.code === 3) { // TIMEOUT
-    setStatus("Weak GPS Signal", "warn",
-      "Taking longer than usual to get a GPS fix. Move to open sky – still listening…");
+  if (err.code === 1) {
+    setStatus("Permission Denied", "err", "Location access was denied. Allow Location permission in your browser settings, then reload.");
+  } else if (err.code === 2) {
+    setStatus("No GPS Signal", "warn", "GPS position unavailable. Make sure phone Location is ON and step outdoors. Retrying…");
+  } else if (err.code === 3) {
+    setStatus("Weak GPS Signal", "warn", "Taking longer than usual to get a GPS fix. Move to open sky – still listening…");
   } else {
     setStatus("GPS Error", "warn", err.message || "Unknown GPS error.");
   }
@@ -403,17 +658,14 @@ async function maybeSend() {
   if (tripId === null || !latestFix || sending) return;
 
   const now = Date.now();
-  // Enforce at most 1 ping every 5 seconds (both after a success and between offline retries)
   if (now - lastSentMs < PING_MS || now - lastAttemptMs < PING_MS) return;
 
-  // Send when we have a new fix, an unsent offline fix, or as a 5 s heartbeat while GPS fix is recent (<30 s)
   const fixAgeMs = now - latestFix.fixedAt;
   if (!hasUnsent && fixAgeMs > 30000) return;
 
   if (!navigator.onLine) {
     lastAttemptMs = now;
-    setStatus("Offline – Queued", "warn",
-      "No internet. Keeping your latest GPS position and retrying automatically…");
+    setStatus("Offline – Queued", "warn", "No internet. Keeping your latest GPS position and retrying automatically…");
     return;
   }
 
@@ -435,14 +687,12 @@ async function maybeSend() {
     pingsSent++;
 
     $("pingCount").textContent = String(pingsSent);
-    $("lastSent").textContent  = new Date(lastSentMs).toLocaleTimeString();
-    setStatus("● Live", "live", `Trip #${tripId} active – sending GPS at most every 5 s.`);
+    $("lastSent").textContent  = new Date(lastSentMs).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    setStatus("Live", "live", `Trip #${tripId} active – broadcasting GPS every 5 s.`);
   } catch (e) {
-    // Keep hasUnsent = true and latestFix intact so the next 5 s tick (or 'online' event) retries
     hasUnsent = true;
     if (!navigator.onLine || String(e.message).includes("Failed to fetch")) {
-      setStatus("Offline – Retrying", "warn",
-        "Connection dropped. Keeping last GPS position and retrying every 5 s…");
+      setStatus("Offline – Retrying", "warn", "Connection dropped. Keeping last GPS position and retrying every 5 s…");
     } else {
       setStatus("Send Error", "err", explainError(e));
     }
@@ -451,7 +701,6 @@ async function maybeSend() {
   }
 }
 
-// Retry promptly as soon as phone reconnects (still throttled to >= 5 s since lastSentMs)
 window.addEventListener("online", () => {
   if (tripId !== null && latestFix) {
     lastAttemptMs = 0;
@@ -460,8 +709,7 @@ window.addEventListener("online", () => {
 });
 window.addEventListener("offline", () => {
   if (tripId !== null) {
-    setStatus("Offline – Queued", "warn",
-      "Phone went offline. Keeping latest GPS position and retrying when internet returns…");
+    setStatus("Offline – Queued", "warn", "Phone went offline. Keeping latest GPS position and retrying when internet returns…");
   }
 });
 window.addEventListener("beforeunload", e => {
