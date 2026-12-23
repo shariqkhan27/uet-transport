@@ -323,7 +323,8 @@
     <div class="sb-foot">
       <a class="sb-link" href="index.html" target="_blank">🌐 Student Live Map</a>
       <a class="sb-link" href="driver.html" target="_blank">📱 Driver GPS Page</a>
-      <a class="sb-link" href="stop_picker.html" target="_blank">📍 Stop Picker Tool</a>
+      <a class="sb-link" href="collect_stops.html" target="_blank">📍 Student Stop Collector</a>
+      <a class="sb-link" href="stop_picker.html" target="_blank">🗺️ Stop Picker Tool</a>
     </div>
   </aside>
 
@@ -497,6 +498,23 @@
 
       <!-- ===== 5. ROUTES & STOPS ===== -->
       <section class="section" id="tab-routes">
+        <div class="card">
+          <div class="card-head">
+            <h3>📥 Import Verified Stop Coordinates (WhatsApp CSV)</h3>
+            <div class="toolbar">
+              <button class="btn sm" id="copyCollectorBtn">📋 Copy Student Collector Link</button>
+              <a class="btn sm" href="collect_stops.html" target="_blank">📍 Open Collector</a>
+            </div>
+          </div>
+          <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+            Student se WhatsApp par aayi hui lines yahan paste karein (e.g. <code>R01,2,Askari 10,06:57,verified,31.546220,74.385760</code>) aur <b>Import</b> dabayein — database aur live map foran update ho jayega.
+          </p>
+          <div class="field">
+            <textarea id="importCsvInput" placeholder="R01,1,Ring Road,06:55,verified,31.575850,74.434720&#10;R01,2,Askari 10,06:57,verified,31.546220,74.385760"></textarea>
+          </div>
+          <button class="btn primary" id="importCsvBtn">Import & Update Stops</button>
+        </div>
+
         <div class="card">
           <div class="card-head">
             <h3>🗺️ UET Routes & Schedules</h3>
@@ -1160,6 +1178,28 @@ $("changePassBtn").onclick = () => {
       closeModal(); toast("Admin password updated!");
     } catch (err) { toast(err.message, "err"); }
   };
+};
+
+// ----- Import WhatsApp Stop Coordinates -----
+$("copyCollectorBtn").onclick = async () => {
+  const url = new URL("collect_stops.html", location.href).href;
+  try { await navigator.clipboard.writeText(url); toast("Student Collector link copied!"); }
+  catch { prompt("Copy this link for students:", url); }
+};
+
+$("importCsvBtn").onclick = async () => {
+  const csv = $("importCsvInput").value.trim();
+  if (!csv) return toast("Paste WhatsApp CSV lines first", "err");
+  $("importCsvBtn").disabled = true;
+  try {
+    const count = await sb("rpc/admin_import_stop_coords", { p_password: adminPassword, p_csv: csv });
+    $("importCsvInput").value = "";
+    toast(`Updated ${count} stop(s) with verified GPS coordinates!`);
+  } catch (err) {
+    toast(err.message, "err");
+  } finally {
+    $("importCsvBtn").disabled = false;
+  }
 };
 
 // ----- CSV Export -----

@@ -367,8 +367,70 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------
--- 10) Grants for anon (PostgREST RPC access)
+-- 10) Import Verified Stop Coordinates (from collect_stops.html WhatsApp CSV)
+-- Format per line: route_code,stop_seq,stop_name,time,verified,lat,lon
 -- ---------------------------------------------------------------------
+create or replace function public.admin_import_stop_coords(
+  p_password text,
+  p_csv      text
+)
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_line    text;
+  v_parts   text[];
+  v_rc      text;
+  v_seq     int;
+  v_lat     numeric;
+  v_lon     numeric;
+  v_stop_id int;
+  v_count   int := 0;
+begin
+  perform public._verify_admin(p_password);
+  if p_csv is null or length(trim(p_csv)) = 0 then
+    raise exception 'No CSV data provided';
+  end if;
+
+  foreach v_line in array string_to_array(replace(p_csv, E'\r\n', E'\n'), E'\n') loop
+    v_line := trim(v_line);
+    if v_line = '' then continue; end if;
+
+    v_parts := string_to_array(v_line, ',');
+    if array_length(v_parts, 1) < 7 then continue; end if;
+
+    v_rc  := trim(v_parts[1]);
+    v_seq := trim(v_parts[2])::int;
+    v_lat := trim(v_parts[array_length(v_parts, 1) - 1])::numeric;
+    v_lon := trim(v_parts[array_length(v_parts, 1)])::numeric;
+
+    if v_lat not between 31.0 and 32.0 or v_lon not between 73.8 and 74.8 then
+      continue;
+    end if;
+
+    select rs.stop_id into v_stop_id
+    from public.route_stops rs
+    join public.routes r on r.route_id = rs.route_id
+    where r.route_code = v_rc and rs.stop_seq = v_seq
+    limit 1;
+
+    if v_stop_id is not null then
+      update public.stops
+         set lat = v_lat, lon = v_lon, source = 'fixed'
+       where stop_id = v_stop_id;
+      v_count := v_count + 1;
+    end if;
+  end loop;
+
+  return v_count;
+end $$;
+
+-- ---------------------------------------------------------------------
+-- 11) Grants for anon (PostgREST RPC access)
+-- ---------------------------------------------------------------------
+grant execute on function public.admin_import_stop_coords(text, text) to anon, authenticated;
 grant execute on function public.admin_login(text) to anon, authenticated;
 grant execute on function public.admin_change_password(text, text) to anon, authenticated;
 grant execute on function public.admin_get_drivers(text) to anon, authenticated;
