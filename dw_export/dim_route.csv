@@ -1,0 +1,24 @@
+route_key,route_id,route_code,first_stop,last_stop,total_stops,scheduled_duration_min,route_length_km,schedule_status
+1,1,R01,Ring Road,UET,14,50.00,24.68,Known
+2,2,R02,Ring Road,UET,7,35.00,37.30,Known
+3,3,R02A,Jallo Mor,UET,18,,29.86,Unknown
+4,4,R03,Defence Mor,UET,14,65.00,28.99,Known
+5,5,R04,R. A. Bazar,UET,12,60.00,10.10,Known
+6,6,R05,General Hospital,UET,11,55.00,14.85,Known
+7,7,R06,Nursery Stop,UET,8,55.00,0.00,Known
+8,8,R07,Nishtar Colony,UET,10,45.00,58.51,Known
+9,9,R08,Shoukat Khanam,UET,8,55.00,15.74,Known
+10,10,R09,Wapda Town,UET,7,50.00,19.25,Known
+11,11,R10,Ghazi Chowk,Aslam Chowk,8,45.00,32.33,Known
+12,12,R11,Akbar Chowk,UET,12,45.00,13.49,Known
+13,13,R12,Hussaini Market,Sardar H/S,13,42.00,32.41,Known
+14,14,R13,Multan Chungi,UET,11,41.00,20.08,Known
+15,15,R14,Allama Iqbal Town (4 # Tainki),UET,7,55.00,10.45,Known
+16,16,R15,Akbari Store,UET,13,55.00,31.14,Known
+17,17,R16,Ali Hospital,UET,9,60.00,71.71,Known
+18,18,R17,Orphanage,UET,10,50.00,18.00,Known
+19,19,R18,Pehla Gol Chakar,UET,21,40.00,20.98,Recovered from CSV
+20,20,R19,Local Govt. Complex,UET,6,30.00,12.32,Known
+21,21,R20,Kot Abdul Malik,UET,14,50.00,70.70,Known
+22,22,R21,Narowal Chowk,UET,7,65.00,3.82,Known
+23,23,R22,Matchis Factory,UET,12,35.00,6.57,Known

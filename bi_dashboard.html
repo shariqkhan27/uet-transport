@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UET Transit – DWBI Analytics Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --navy: #0f172a;
+    --accent: #2563eb;
+    --green: #16a34a;
+    --amber: #d97706;
+    --red: #dc2626;
+    --shadow: 0 2px 10px rgba(15,23,42,.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font: 14px/1.45 "Inter", system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+    color: #fff; padding: max(14px, env(safe-area-inset-top)) 20px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: rgba(255,255,255,.78); }
+  .head-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill-link {
+    padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.22); color: #fff; text-decoration: none;
+    font-size: 12.5px; font-weight: 600;
+  }
+
+  /* Slicers Bar */
+  .slicers {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 10px 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    position: sticky; top: 0; z-index: 300;
+  }
+  .slicer { display: flex; align-items: center; gap: 6px; }
+  .slicer label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .slicer select {
+    padding: 6px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+    font: 600 13px/1.2 inherit; background: #fff; color: var(--text);
+  }
+  .btn-reset {
+    margin-left: auto; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); font: 600 12.5px/1.2 inherit; cursor: pointer; color: var(--text);
+  }
+
+  /* Page Tabs */
+  .tabs {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 0 20px; display: flex; gap: 4px; overflow-x: auto;
+  }
+  .tab {
+    padding: 11px 16px; border: 0; border-bottom: 3px solid transparent;
+    background: transparent; font: 700 13.5px/1.2 inherit; color: var(--muted);
+    cursor: pointer; white-space: nowrap;
+  }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 18px 20px calc(36px + env(safe-area-inset-bottom)); }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .kpi-l { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi-v { font-size: 26px; font-weight: 800; margin: 5px 0 2px; line-height: 1.1; }
+  .kpi-s { font-size: 11.5px; color: var(--muted); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+  .card h3 { margin: 0 0 12px; font-size: 14.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
+  .card h3 span { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .chart-box { position: relative; height: 270px; }
+  #stopMap { height: 340px; border-radius: 10px; border: 1px solid var(--border); z-index: 1; }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--surface-2); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .pill.green { background: #dcfce7; color: #15803d; }
+  .pill.gray  { background: #e2e8f0; color: #475569; }
+  .pill.red   { background: #fee2e2; color: #b91c1c; }
+
+  #loader { text-align: center; padding: 60px 20px; font-size: 15px; font-weight: 600; color: var(--muted); }
+
+  @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .slicer select { font-size: 16px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .kpi-v { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>📊 UET Transit – DWBI Analytics Suite</h1>
+    <p>Kimball Star Schema Data Warehouse · Semester History (3,315 Trips · 35,905 Stop Arrivals)</p>
+  </div>
+  <div class="head-links">
+    <a class="pill-link" href="index.html">🌐 Live Map</a>
+    <a class="pill-link" href="admin.html">🛡️ Admin Panel</a>
+  </div>
+</header>
+
+<div class="slicers">
+  <div class="slicer"><label>Route</label><select id="fRoute"><option value="">All Routes</option></select></div>
+  <div class="slicer"><label>Direction</label>
+    <select id="fDir">
+      <option value="">All</option>
+      <option value="morning">Morning</option>
+      <option value="afternoon">Afternoon</option>
+    </select>
+  </div>
+  <div class="slicer"><label>Weather</label>
+    <select id="fRain">
+      <option value="">All Days</option>
+      <option value="true">Rainy Days Only</option>
+      <option value="false">Dry Days Only</option>
+    </select>
+  </div>
+  <div class="slicer"><label>Semester</label>
+    <select id="fExam">
+      <option value="">All Weeks</option>
+      <option value="true">Exam Weeks Only</option>
+      <option value="false">Regular Weeks</option>
+    </select>
+  </div>
+  <button class="btn-reset" id="resetFilters">↻ Reset Slicers</button>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-page="p1">1. Overview</button>
+  <button class="tab" data-page="p2">2. Delay Analysis</button>
+  <button class="tab" data-page="p3">3. Route & Capacity</button>
+  <button class="tab" data-page="p4">4. Fleet & Drivers</button>
+</div>
+
+<div class="wrap">
+  <div id="loader">⏳ Loading Star Schema Data Warehouse (`dw_export/*.csv`)…</div>
+
+  <!-- ===== PAGE 1: OVERVIEW ===== -->
+  <section class="page" id="p1">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-l">Total Trips</div><div class="kpi-v" id="kTrips">–</div><div class="kpi-s">Completed & cancelled</div></div>
+      <div class="kpi"><div class="kpi-l">On-Time Arrival</div><div class="kpi-v" id="kOnTime" style="color:var(--green)">–</div><div class="kpi-s">Delay ≤ 5 min</div></div>
+      <div class="kpi"><div class="kpi-l">Avg Terminal Delay</div><div class="kpi-v" id="kDelay" style="color:var(--amber)">–</div><div class="kpi-s">Minutes late at UET</div></div>
+      <div class="kpi"><div class="kpi-l">Total Passengers</div><div class="kpi-v" id="kPax" style="color:var(--accent)">–</div><div class="kpi-s">Semester boardings</div></div>
+      <div class="kpi"><div class="kpi-l">Overcrowded Trips</div><div class="kpi-v" id="kCrowd" style="color:var(--red)">–</div><div class="kpi-s">Occupancy &gt; 100%</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card"><h3>📈 Daily Trips Trend <span>By Semester Date</span></h3><div class="chart-box"><canvas id="cDaily"></canvas></div></div>
+      <div class="card"><h3>🎯 On-Time % by Route <span>Worst routes highlighted</span></h3><div class="chart-box"><canvas id="cRouteOnTime"></canvas></div></div>
+    </div>
+
+    <div class="card">
+      <h3>🗺️ Lahore Stop Boarding Bubble Map <span>Bubble size = total student boardings</span></h3>
+      <div id="stopMap"></div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 2: DELAY ANALYSIS ===== -->
+  <section class="page" id="p2">
+    <div class="grid-2">
+      <div class="card"><h3>📅 Avg Delay by Weekday × Direction <span>Monday AM spike</span></h3><div class="chart-box"><canvas id="cWeekday"></canvas></div></div>
+      <div class="card"><h3>🌧️ Rainy vs. Dry Days Delay <span>4× weather surge</span></h3><div class="chart-box"><canvas id="cRain"></canvas></div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>🕒 Avg Delay by Time Slot <span>Morning Peak vs Afternoon</span></h3><div class="chart-box"><canvas id="cTimeSlot"></canvas></div></div>
+      <div class="card"><h3>📍 Delay Growth by Stop Sequence <span>Stop 1 → Stop 21</span></h3><div class="chart-box"><canvas id="cStopSeq"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 3: ROUTE & CAPACITY ===== -->
+  <section class="page" id="p3">
+    <div class="grid-2">
+      <div class="card"><h3>👥 Total Passengers by Route <span>Top corridors</span></h3><div class="chart-box"><canvas id="cRoutePax"></canvas></div></div>
+      <div class="card"><h3>📚 Exam Week vs. Regular Week <span>Avg passengers per trip</span></h3><div class="chart-box"><canvas id="cExam"></canvas></div></div>
+    </div>
+    <div class="card">
+      <h3>🚨 Overcrowded Trips by Route <span>Occupancy &gt; 100% capacity</span></h3>
+      <div class="chart-box"><canvas id="cCrowdRoute"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 4: FLEET & DRIVERS ===== -->
+  <section class="page" id="p4">
+    <div class="card">
+      <h3>🚌 Fleet Bus Performance <span>dim_bus × fact_trip</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bus</th><th>Capacity</th><th>Total Trips</th><th>On-Time %</th><th>Avg Delay</th><th>Avg Occupancy</th><th>Overcrowded</th></tr></thead>
+          <tbody id="tBuses"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🧑‍✈️ Driver Performance (SCD Type 2 History) <span>dim_driver × fact_trip</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Driver</th><th>SCD Status</th><th>Total Trips</th><th>On-Time %</th><th>Avg Delay</th><th>Total Riders</th></tr></thead>
+          <tbody id="tDrivers"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const charts = {};
+let map = null, mapLayer = null;
+let DW = {};
+
+// Fast CSV parser (handles quoted commas)
+function parseCSV(text) {
+  const lines = text.trim().split(/\r?\n/);
+  const headers = lines[0].split(",");
+  const out = [];
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line) continue;
+    const vals = [];
+    let cur = "", inQ = false;
+    for (let j = 0; j < line.length; j++) {
+      const ch = line[j];
+      if (ch === '"') inQ = !inQ;
+      else if (ch === ',' && !inQ) { vals.push(cur); cur = ""; }
+      else cur += ch;
+    }
+    vals.push(cur);
+    const obj = {};
+    for (let k = 0; k < headers.length; k++) obj[headers[k]] = vals[k];
+    out.push(obj);
+  }
+  return out;
+}
+
+async function loadCSV(name) {
+  const r = await fetch(`dw_export/${name}`);
+  if (!r.ok) throw new Error(`Failed to load dw_export/${name}`);
+  return parseCSV(await r.text());
+}
+
+function makeChart(id, cfg) {
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart($(id), cfg);
+}
+
+function initMap() {
+  if (map) return;
+  map = L.map("stopMap").setView([31.545, 74.345], 12);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap" }).addTo(map);
+  mapLayer = L.layerGroup().addTo(map);
+}
+
+async function boot() {
+  try {
+    const [dates, times, routes, stops, buses, drivers, trips, arrivals] = await Promise.all([
+      loadCSV("dim_date.csv"), loadCSV("dim_time.csv"), loadCSV("dim_route.csv"),
+      loadCSV("dim_stop.csv"), loadCSV("dim_bus.csv"), loadCSV("dim_driver.csv"),
+      loadCSV("fact_trip.csv"), loadCSV("fact_stop_arrival.csv")
+    ]);
+    DW = {
+      dateMap: Object.fromEntries(dates.map(d => [d.date_key, d])),
+      timeMap: Object.fromEntries(times.map(t => [t.time_key, t])),
+      routeMap: Object.fromEntries(routes.map(r => [r.route_key, r])),
+      stopMap: Object.fromEntries(stops.map(s => [s.stop_key, s])),
+      busMap: Object.fromEntries(buses.map(b => [b.bus_key, b])),
+      driverMap: Object.fromEntries(drivers.map(d => [d.driver_key, d])),
+      routes, buses, drivers, trips, arrivals
+    };
+
+    routes.sort((a, b) => a.route_code.localeCompare(b.route_code)).forEach(r => {
+      $("fRoute").add(new Option(`${r.route_code} – ${r.first_stop}`, r.route_key));
+    });
+
+    $("loader").style.display = "none";
+    $("p1").classList.add("active");
+    initMap();
+    renderAll();
+  } catch (e) {
+    $("loader").textContent = "Error loading Data Warehouse CSVs: " + e.message;
+  }
+}
+
+function getFiltered() {
+  const rk = $("fRoute").value;
+  const dir = $("fDir").value;
+  const rain = $("fRain").value;
+  const exam = $("fExam").value;
+
+  const matchRow = row => {
+    if (rk && row.route_key !== rk) return false;
+    if (dir && row.direction !== dir) return false;
+    const d = DW.dateMap[row.date_key];
+    if (rain && String(d?.is_rain_day).toLowerCase() !== rain) return false;
+    if (exam && String(d?.is_exam_week).toLowerCase() !== exam) return false;
+    return true;
+  };
+  return {
+    trips: DW.trips.filter(matchRow),
+    arrivals: DW.arrivals.filter(matchRow)
+  };
+}
+
+function renderAll() {
+  const { trips, arrivals } = getFiltered();
+  const n = trips.length;
+  const onTime = trips.filter(t => String(t.is_late).toLowerCase() === "false" && String(t.is_cancelled).toLowerCase() === "false").length;
+  const delays = trips.map(t => parseFloat(t.delay_at_end_min)).filter(v => !isNaN(v));
+  const avgDelay = delays.length ? delays.reduce((a, b) => a + b, 0) / delays.length : 0;
+  const totalPax = trips.reduce((s, t) => s + (parseInt(t.passenger_count) || 0), 0);
+  const crowd = trips.filter(t => parseFloat(t.occupancy_pct) > 100).length;
+
+  // Page 1 KPIs
+  $("kTrips").textContent = n.toLocaleString();
+  $("kOnTime").textContent = n ? (onTime * 100 / n).toFixed(1) + "%" : "–";
+  $("kDelay").textContent = avgDelay.toFixed(2) + " min";
+  $("kPax").textContent = totalPax.toLocaleString();
+  $("kCrowd").textContent = crowd.toLocaleString();
+
+  // Page 1: Daily Trips
+  const byDate = {};
+  trips.forEach(t => { const d = DW.dateMap[t.date_key]?.full_date; if (d) byDate[d] = (byDate[d] || 0) + 1; });
+  const dKeys = Object.keys(byDate).sort();
+  makeChart("cDaily", {
+    type: "line",
+    data: { labels: dKeys, datasets: [{ label: "Trips", data: dKeys.map(k => byDate[k]), borderColor: "#2563eb", backgroundColor: "rgba(37,99,235,.12)", fill: true, tension: .25, pointRadius: 1.5 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+  });
+
+  // Page 1: On-Time % by Route
+  const rStats = {};
+  trips.forEach(t => {
+    const rc = DW.routeMap[t.route_key]?.route_code || t.route_key;
+    if (!rStats[rc]) rStats[rc] = { n: 0, ok: 0, pax: 0, crowd: 0 };
+    rStats[rc].n++;
+    if (String(t.is_late).toLowerCase() === "false" && String(t.is_cancelled).toLowerCase() === "false") rStats[rc].ok++;
+    rStats[rc].pax += parseInt(t.passenger_count) || 0;
+    if (parseFloat(t.occupancy_pct) > 100) rStats[rc].crowd++;
+  });
+  const rSorted = Object.entries(rStats).sort((a, b) => (a[1].ok / a[1].n) - (b[1].ok / b[1].n));
+  makeChart("cRouteOnTime", {
+    type: "bar",
+    data: {
+      labels: rSorted.map(x => x[0]),
+      datasets: [{ label: "On-Time %", data: rSorted.map(x => +(x[1].ok * 100 / x[1].n).toFixed(1)), backgroundColor: rSorted.map(x => (x[1].ok / x[1].n) < 0.3 ? "#dc2626" : "#2563eb"), borderRadius: 4 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { max: 100 } } }
+  });
+
+  // Page 1: Stop Bubble Map
+  if (mapLayer) {
+    mapLayer.clearLayers();
+    const byStop = {};
+    arrivals.forEach(a => { byStop[a.stop_key] = (byStop[a.stop_key] || 0) + (parseInt(a.boarded) || 0); });
+    const maxB = Math.max(1, ...Object.values(byStop));
+    Object.entries(byStop).forEach(([sk, b]) => {
+      const s = DW.stopMap[sk];
+      if (!s || !b) return;
+      const r = 4 + Math.sqrt(b / maxB) * 16;
+      L.circleMarker([+s.lat, +s.lon], { radius: r, fillColor: "#2563eb", color: "#fff", weight: 1, fillOpacity: .65 })
+        .bindPopup(`<b>${s.stop_name}</b><br>Area: ${s.area}<br>Boardings: <b>${b.toLocaleString()}</b>`)
+        .addTo(mapLayer);
+    });
+  }
+
+  // Page 2: Weekday x Direction
+  const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+  const wdData = dir => days.map(dn => {
+    const sub = trips.filter(t => t.direction === dir && DW.dateMap[t.date_key]?.day_name === dn).map(t => parseFloat(t.delay_at_end_min)).filter(v => !isNaN(v));
+    return sub.length ? +(sub.reduce((a, b) => a + b, 0) / sub.length).toFixed(2) : 0;
+  });
+  makeChart("cWeekday", {
+    type: "bar",
+    data: {
+      labels: days,
+      datasets: [
+        { label: "Morning", data: wdData("morning"), backgroundColor: "#2563eb", borderRadius: 4 },
+        { label: "Afternoon", data: wdData("afternoon"), backgroundColor: "#f59e0b", borderRadius: 4 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+
+  // Page 2: Rainy vs Dry
+  const avgByFlag = (prop, val) => {
+    const sub = trips.filter(t => String(DW.dateMap[t.date_key]?.[prop]).toLowerCase() === val).map(t => parseFloat(t.delay_at_end_min)).filter(v => !isNaN(v));
+    return sub.length ? +(sub.reduce((a, b) => a + b, 0) / sub.length).toFixed(2) : 0;
+  };
+  makeChart("cRain", {
+    type: "bar",
+    data: {
+      labels: ["Dry Days", "Rainy Days"],
+      datasets: [{ label: "Avg Delay (min)", data: [avgByFlag("is_rain_day", "false"), avgByFlag("is_rain_day", "true")], backgroundColor: ["#16a34a", "#dc2626"], borderRadius: 6 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+  });
+
+  // Page 2: Time Slot
+  const bySlot = {};
+  trips.forEach(t => {
+    const sl = DW.timeMap[t.start_time_key]?.time_slot || "Unknown";
+    const d = parseFloat(t.delay_at_end_min);
+    if (isNaN(d)) return;
+    if (!bySlot[sl]) bySlot[sl] = { s: 0, n: 0 };
+    bySlot[sl].s += d; bySlot[sl].n++;
+  });
+  const slKeys = Object.keys(bySlot);
+  makeChart("cTimeSlot", {
+    type: "bar",
+    data: { labels: slKeys, datasets: [{ label: "Avg Delay (min)", data: slKeys.map(k => +(bySlot[k].s / bySlot[k].n).toFixed(2)), backgroundColor: "#7c3aed", borderRadius: 5 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+  });
+
+  // Page 2: Stop Sequence Delay Growth
+  const bySeq = {};
+  arrivals.forEach(a => {
+    const seq = parseInt(a.stop_seq), d = parseFloat(a.delay_min);
+    if (isNaN(seq) || isNaN(d)) return;
+    if (!bySeq[seq]) bySeq[seq] = { s: 0, n: 0 };
+    bySeq[seq].s += d; bySeq[seq].n++;
+  });
+  const seqs = Object.keys(bySeq).map(Number).sort((a, b) => a - b);
+  makeChart("cStopSeq", {
+    type: "line",
+    data: { labels: seqs.map(s => "Stop " + s), datasets: [{ label: "Avg Delay (min)", data: seqs.map(s => +(bySeq[s].s / bySeq[s].n).toFixed(2)), borderColor: "#dc2626", backgroundColor: "rgba(220,38,38,.12)", fill: true, tension: .25 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+  });
+
+  // Page 3: Passengers by Route
+  const paxSorted = Object.entries(rStats).sort((a, b) => b[1].pax - a[1].pax);
+  makeChart("cRoutePax", {
+    type: "bar",
+    data: { labels: paxSorted.map(x => x[0]), datasets: [{ label: "Passengers", data: paxSorted.map(x => x[1].pax), backgroundColor: "#0891b2", borderRadius: 4 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+  });
+
+  // Page 3: Exam vs Regular Avg Passengers/Trip
+  const avgPaxFlag = val => {
+    const sub = trips.filter(t => String(DW.dateMap[t.date_key]?.is_exam_week).toLowerCase() === val);
+    return sub.length ? +(sub.reduce((s, t) => s + (parseInt(t.passenger_count) || 0), 0) / sub.length).toFixed(1) : 0;
+  };
+  makeChart("cExam", {
+    type: "bar",
+    data: { labels: ["Regular Weeks", "Exam Weeks"], datasets: [{ label: "Avg Passengers / Trip", data: [avgPaxFlag("false"), avgPaxFlag("true")], backgroundColor: ["#2563eb", "#d97706"], borderRadius: 6 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+  });
+
+  // Page 3: Overcrowded by Route
+  const crowdSorted = Object.entries(rStats).filter(x => x[1].crowd > 0).sort((a, b) => b[1].crowd - a[1].crowd);
+  makeChart("cCrowdRoute", {
+    type: "bar",
+    data: { labels: crowdSorted.map(x => x[0]), datasets: [{ label: "Overcrowded Trips", data: crowdSorted.map(x => x[1].crowd), backgroundColor: "#dc2626", borderRadius: 4 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+  });
+
+  // Page 4: Fleet & Drivers Tables
+  const bAgg = {};
+  trips.forEach(t => {
+    if (!bAgg[t.bus_key]) bAgg[t.bus_key] = { n: 0, ok: 0, d: 0, dn: 0, occ: 0, crowd: 0 };
+    const x = bAgg[t.bus_key]; x.n++;
+    if (String(t.is_late).toLowerCase() === "false" && String(t.is_cancelled).toLowerCase() === "false") x.ok++;
+    const dl = parseFloat(t.delay_at_end_min); if (!isNaN(dl)) { x.d += dl; x.dn++; }
+    x.occ += parseFloat(t.occupancy_pct) || 0;
+    if (parseFloat(t.occupancy_pct) > 100) x.crowd++;
+  });
+  $("tBuses").innerHTML = DW.buses.map(b => {
+    const x = bAgg[b.bus_key] || { n: 0, ok: 0, d: 0, dn: 0, occ: 0, crowd: 0 };
+    return `<tr>
+      <td><strong>${b.bus_number}</strong></td><td>${b.capacity}</td><td>${x.n}</td>
+      <td>${x.n ? (x.ok * 100 / x.n).toFixed(1) + "%" : "–"}</td>
+      <td>${x.dn ? (x.d / x.dn).toFixed(2) + " min" : "–"}</td>
+      <td>${x.n ? (x.occ / x.n).toFixed(1) + "%" : "–"}</td>
+      <td>${x.crowd ? `<span class="pill red">${x.crowd}</span>` : "0"}</td>
+    </tr>`;
+  }).join("");
+
+  const dAgg = {};
+  trips.forEach(t => {
+    if (!dAgg[t.driver_key]) dAgg[t.driver_key] = { n: 0, ok: 0, d: 0, dn: 0, pax: 0 };
+    const x = dAgg[t.driver_key]; x.n++;
+    if (String(t.is_late).toLowerCase() === "false" && String(t.is_cancelled).toLowerCase() === "false") x.ok++;
+    const dl = parseFloat(t.delay_at_end_min); if (!isNaN(dl)) { x.d += dl; x.dn++; }
+    x.pax += parseInt(t.passenger_count) || 0;
+  });
+  $("tDrivers").innerHTML = DW.drivers.map(d => {
+    const x = dAgg[d.driver_key] || { n: 0, ok: 0, d: 0, dn: 0, pax: 0 };
+    const cur = String(d.is_current).toLowerCase() === "true";
+    return `<tr>
+      <td><strong>${d.driver_name}</strong></td>
+      <td><span class="pill ${cur ? 'green' : 'gray'}">${cur ? 'Current' : 'Historical (SCD2)'}</span></td>
+      <td>${x.n}</td>
+      <td>${x.n ? (x.ok * 100 / x.n).toFixed(1) + "%" : "–"}</td>
+      <td>${x.dn ? (x.d / x.dn).toFixed(2) + " min" : "–"}</td>
+      <td>${x.pax.toLocaleString()}</td>
+    </tr>`;
+  }).join("");
+}
+
+// Tabs & Slicers
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    $(btn.dataset.page).classList.add("active");
+    if (btn.dataset.page === "p1" && map) setTimeout(() => map.invalidateSize(), 100);
+  };
+});
+["fRoute", "fDir", "fRain", "fExam"].forEach(id => $(id).onchange = renderAll);
+$("resetFilters").onclick = () => {
+  ["fRoute", "fDir", "fRain", "fExam"].forEach(id => $(id).value = "");
+  renderAll();
+};
+
+boot();
+</script>
+</body>
+</html>

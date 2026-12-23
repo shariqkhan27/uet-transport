@@ -1,0 +1,224 @@
+stop_key,stop_id,stop_name,area,lat,lon,coord_source
+1,1,Ring Road,North / GT Road Corridor,31.575850,74.434720,found
+2,2,Askari 10,Cantt / DHA,31.546220,74.385760,found
+3,3,Bahar Shah Gol Chakar,East Lahore / Cantt,31.534010,74.385550,estimated
+4,4,Chungi 2 Gage,East Lahore / Cantt,31.525870,74.385410,estimated
+5,5,Joray Pul,East Lahore / Cantt,31.513660,74.385200,estimated
+6,6,Norani Stop,East Lahore / Cantt,31.505520,74.385060,estimated
+7,7,Askari 9,Cantt / DHA,31.493310,74.384860,found
+8,8,Sadar Gol Chakar,Cantt / DHA,31.503990,74.379140,estimated
+9,9,Dharam Pura,Central Lahore,31.520020,74.370560,estimated
+10,10,Dharam Pura Pul,Central Lahore,31.546720,74.356270,estimated
+11,11,Link Road/Raam Garh,Central Lahore,31.557410,74.350560,estimated
+12,12,Shahu Wari Hospital,Central Lahore,31.573430,74.341980,estimated
+13,13,Ganda Nala,North / GT Road Corridor,31.584110,74.336270,found
+14,14,UET,GT Road / UET Corridor,31.579400,74.356700,fixed
+15,15,Shad Bagh,North Lahore / Shahdara,31.598130,74.334110,found
+16,16,Mughal Pura,GT Road / UET Corridor,31.486870,74.413170,found
+17,17,Laal Pul,East Lahore / Cantt,31.518460,74.404950,estimated
+18,18,Mughal Pura Chowk,GT Road / UET Corridor,31.539520,74.399470,estimated
+19,19,Singh Pura,East Lahore / Cantt,31.571100,74.391240,found
+20,20,Jallo Mor,GT Road / UET Corridor,31.582970,74.386650,estimated
+21,21,Bata Factory,North / GT Road Corridor,31.582970,74.386650,estimated
+22,22,Raam Pura,North / GT Road Corridor,31.582970,74.386650,estimated
+23,23,Munawa,North / GT Road Corridor,31.582970,74.386650,estimated
+24,24,Kot Kambo,North / GT Road Corridor,31.582970,74.386650,estimated
+25,25,Bagh Wali Pul,North / GT Road Corridor,31.582970,74.386650,estimated
+26,26,Yadgarh,North / GT Road Corridor,31.582970,74.386650,estimated
+27,27,Swettar Mill,North / GT Road Corridor,31.582970,74.386650,estimated
+28,28,Quaid-e-Azam Interchange,North / GT Road Corridor,31.582970,74.386650,estimated
+29,29,Chungi,North / GT Road Corridor,31.582970,74.386650,estimated
+30,30,Momin Pura,North / GT Road Corridor,31.582970,74.386650,estimated
+31,31,Salamat Pura,North / GT Road Corridor,31.582970,74.386650,found
+32,32,Darogha Wala,GT Road / UET Corridor,31.587090,74.387790,found
+33,33,Dhobi Ghat,South Lahore,31.475140,74.332330,found
+34,34,Mint Gate,Central Lahore,31.512470,74.348940,estimated
+35,35,Suk Nehar,Central Lahore,31.549800,74.365550,estimated
+36,36,Shalamar Bagh,GT Road / UET Corridor,31.587130,74.382160,found
+37,37,Defence Mor,Cantt / DHA,31.513780,74.277760,estimated
+38,38,Mian Bolay Wala,Central Lahore,31.513780,74.277760,estimated
+39,39,Adil Hospital,Central Lahore,31.513780,74.277760,estimated
+40,40,Bilal Store,Central Lahore,31.513780,74.277760,estimated
+41,41,Laalak Chowk,Central Lahore,31.513780,74.277760,estimated
+42,42,Police Choki,Central Lahore,31.513780,74.277760,estimated
+43,43,LESCO,Central Lahore,31.513780,74.277760,found
+44,44,Total Pump,South Lahore,31.472160,74.302570,found
+45,45,Punjab Society,Johar Town / Wapda Town,31.464920,74.259880,found
+46,47,Kent,Cantt / DHA,31.513370,74.360710,estimated
+47,48,Girja Chowk,Cantt / DHA,31.522180,74.379050,found
+48,49,Sadar Chowk,Cantt / DHA,31.536480,74.373460,estimated
+49,50,R. A. Bazar,Cantt / DHA,31.500220,74.385010,found
+50,51,Ali Park Mor,East Lahore / Cantt,31.500220,74.385010,estimated
+51,52,Naka Cmh,East Lahore / Cantt,31.500220,74.385010,estimated
+52,53,Workshop/Walton Road,East Lahore / Cantt,31.506100,74.379740,estimated
+53,54,Walton Stop,East Lahore / Cantt,31.510300,74.375970,estimated
+54,55,School Stop,Central Lahore,31.512820,74.373720,estimated
+55,56,Koray Pind,Central Lahore,31.514500,74.372210,estimated
+56,57,Shami Road,Central Lahore,31.518700,74.368450,found
+57,58,Fortress Stadium,Central Lahore,31.531780,74.366060,found
+58,59,Zafar Ali Road,Central Lahore,31.538750,74.352450,found
+59,60,General Hospital,South Lahore,31.454900,74.350070,found
+60,61,Chungi Amer Sidhu,South Lahore,31.456790,74.345460,estimated
+61,62,Kot Lakhpat Station,South Lahore,31.459610,74.338550,found
+62,63,Treet Blade Factory,South Lahore,31.465030,74.337610,estimated
+63,64,Mochi Pura Link Road,South Lahore,31.469090,74.336910,estimated
+64,65,Model Town Perchi,Model Town / South Lahore,31.473150,74.336210,estimated
+65,66,R-Block Model Town,Model Town / South Lahore,31.474510,74.335980,found
+66,67,Link Mor Model Town,Model Town / South Lahore,31.480690,74.335020,estimated
+67,68,A-Block Market,South Lahore,31.488410,74.333830,estimated
+68,69,Model Town Mor,Model Town / South Lahore,31.496140,74.332640,found
+69,70,Nursery Stop,North / GT Road Corridor,31.579400,74.356700,estimated
+70,71,Green Town Bazar,Model Town / South Lahore,31.579400,74.356700,estimated
+71,72,Choras Tanki,North / GT Road Corridor,31.579400,74.356700,estimated
+72,73,Unnamed Stop (R06-4),North / GT Road Corridor,31.579400,74.356700,estimated
+73,74,Nala Girja Stop,Cantt / DHA,31.579400,74.356700,estimated
+74,75,Nursery,North / GT Road Corridor,31.579400,74.356700,estimated
+75,76,Gol Chakar Model Town,Model Town / South Lahore,31.579400,74.356700,estimated
+76,77,Nishtar Colony,Model Town / South Lahore,31.419820,74.358380,found
+77,78,Waheed Colony,Central Lahore,31.510010,74.310930,found
+78,79,Venus Society,South Lahore,31.437060,74.352340,found
+79,80,Atteri,South Lahore,31.465620,74.351390,estimated
+80,81,Bank Stop,South Lahore,31.494180,74.350440,estimated
+81,82,Chungi,Central Lahore,31.537020,74.349020,estimated
+82,83,Ghazi Road,Model Town / South Lahore,31.565570,74.348070,found
+83,84,Qainchi,South Lahore,31.464370,74.348210,found
+84,85,Ghulab Devi,South Lahore,31.482500,74.342210,found
+85,86,Shoukat Khanam,Johar Town / Wapda Town,31.471180,74.302790,estimated
+86,87,Shouq Chowk,South Lahore,31.471180,74.302790,found
+87,88,Allah Hoo Chowk,South Lahore,31.469480,74.298970,found
+88,89,Jinnah Hospital,South Lahore,31.484620,74.297110,found
+89,90,Fardoos Market,Model Town / South Lahore,31.496010,74.323510,estimated
+90,91,Hussain Chowk,Central Lahore,31.507400,74.349900,found
+91,92,Main Market,Central Lahore,31.521800,74.351260,estimated
+92,93,Wapda Town,Johar Town / Wapda Town,31.436880,74.269980,found
+93,94,Hbl Office,South Lahore,31.471420,74.283780,estimated
+94,95,Kakes & Bakes Bakeri,South Lahore,31.488680,74.290670,estimated
+95,96,Mosque Chowk,Central Lahore,31.523220,74.304470,estimated
+96,97,Govt. College,North / GT Road Corridor,31.575030,74.325160,found
+97,98,Wapda Town Gol Chakar,Johar Town / Wapda Town,31.575230,74.326660,estimated
+98,99,Ghazi Chowk,Model Town / South Lahore,31.483950,74.386150,found
+99,100,Gondal Chowk,South Lahore,31.439950,74.292660,found
+100,101,Butt Chowk,South Lahore,31.443160,74.294320,found
+101,102,Al Jannat Chowk,East Lahore / Cantt,31.494200,74.388120,found
+102,103,U M T,South Lahore,31.481960,74.330530,estimated
+103,104,Khokhar Chowk,South Lahore,31.469730,74.272930,found
+104,105,Ghangh Chowk,South Lahore,31.469730,74.272930,estimated
+105,106,Aslam Chowk,South Lahore,31.469730,74.272930,estimated
+106,107,Akbar Chowk,Model Town / South Lahore,31.467620,74.306910,found
+107,108,Gormay Chowk,South Lahore,31.479300,74.309110,estimated
+108,109,Nes Pak,South Lahore,31.482220,74.309650,estimated
+109,110,School Stop,South Lahore,31.488060,74.310750,estimated
+110,111,Beheeka Mor,Central Lahore,31.505580,74.314040,estimated
+111,112,Naqsha Stop,Central Lahore,31.517250,74.316240,found
+112,113,Muslim Town Mor,Central Lahore,31.523910,74.320570,estimated
+113,114,Achra Mor,Central Lahore,31.530570,74.324910,estimated
+114,115,Shama Stop,Central Lahore,31.535010,74.327800,estimated
+115,116,Abid Market,Central Lahore,31.546110,74.335020,estimated
+116,117,Ganga Ram Market,Central Lahore,31.552770,74.339360,estimated
+117,118,Hussaini Market,South Lahore,31.463240,74.259760,estimated
+118,119,Cng Pump,South Lahore,31.463240,74.259760,estimated
+119,120,Expo Center,South Lahore,31.463240,74.259760,found
+120,121,School Stop,Central Lahore,31.509890,74.274680,estimated
+121,122,Doctor Hospital,Central Lahore,31.550040,74.276430,found
+122,123,Wafaqi Colony,South Lahore,31.481740,74.290770,found
+123,124,Punjab University,Central Lahore,31.569940,74.308950,found
+124,125,Laal Pul,Central Lahore,31.560680,74.324670,estimated
+125,126,Mall Road,Central Lahore,31.554500,74.335150,found
+126,127,Mayo Garden,Central Lahore,31.554820,74.349340,found
+127,128,Asif Center,Central Lahore,31.554820,74.349340,estimated
+128,129,Sardar H/S,Central Lahore,31.554820,74.349340,estimated
+129,130,Multan Chungi,Iqbal Town / Multan Road,31.496070,74.263700,found
+130,131,Hathi Chowk,South Lahore,31.496470,74.268410,estimated
+131,132,Mustafa Town,South Lahore,31.496870,74.273110,found
+132,133,Kareem Block,Iqbal Town / Multan Road,31.505090,74.276890,estimated
+133,134,Sikandar Block,Central Lahore,31.517420,74.282550,estimated
+134,135,Raza Block,Central Lahore,31.529760,74.288210,found
+135,136,Science College,South Lahore,31.494030,74.292750,found
+136,137,Shadman Under Pas,Central Lahore,31.518420,74.311020,estimated
+137,138,Jinnah Bagh Gate,Central Lahore,31.533670,74.322440,estimated
+138,139,Devas Road,Central Lahore,31.548910,74.333860,estimated
+139,140,Allama Iqbal Town (4 # Tainki),Iqbal Town / Multan Road,31.521160,74.270100,estimated
+140,141,Moon Market,Iqbal Town / Multan Road,31.521160,74.270100,estimated
+141,142,Kali Kothi Stop,Central Lahore,31.521160,74.270100,estimated
+142,143,Darbar Stop Sabza Zar,Central Lahore,31.521160,74.270100,estimated
+143,144,Ground Stop,Central Lahore,31.521160,74.270100,estimated
+144,145,Liaqat Chowk,Central Lahore,31.521160,74.270100,found
+145,146,Akbari Store,Model Town / South Lahore,31.549950,74.299250,estimated
+146,147,Dubai Chowk,Central Lahore,31.549950,74.299250,estimated
+147,148,Kareem Market,Iqbal Town / Multan Road,31.549950,74.299250,estimated
+148,149,Unnamed Stop (R15-4),Central Lahore,31.549950,74.299250,estimated
+149,150,Unnamed Stop (R15-5),Central Lahore,31.549950,74.299250,estimated
+150,151,Unnamed Stop (R15-7),Central Lahore,31.549950,74.299250,estimated
+151,152,Multan Road,Iqbal Town / Multan Road,31.549950,74.299250,found
+152,153,Awan Town,Iqbal Town / Multan Road,31.503270,74.267760,found
+153,154,Shah Noor,North / GT Road Corridor,31.588280,74.207930,found
+154,155,Kaleem Mor,North / GT Road Corridor,31.587540,74.220330,estimated
+155,156,Ali Hospital,East Lahore / Cantt,31.571740,74.381110,found
+156,157,Rai Wand By Pas,Central Lahore,31.511030,74.310140,estimated
+157,158,Pasco Society,South Lahore,31.470550,74.262830,estimated
+158,159,Eme,South Lahore,31.430080,74.215510,found
+159,160,Shah Pur Kanjaraan,South Lahore,31.461790,74.325130,estimated
+160,161,Park View,East Lahore / Cantt,31.480810,74.390900,found
+161,162,Thokar,South Lahore,31.472020,74.240430,found
+162,163,Orphanage,Central Lahore,31.556610,74.302760,found
+163,164,Shahzan Factory,North / GT Road Corridor,31.585700,74.330380,estimated
+164,165,Niazi Adda,North / GT Road Corridor,31.597330,74.341430,estimated
+165,166,Band Road,North / GT Road Corridor,31.608970,74.352470,found
+166,167,Double Road,North / GT Road Corridor,31.591240,74.302000,found
+167,168,Park Stop Mini Market,North / GT Road Corridor,31.590600,74.304960,estimated
+168,169,Park Stop,North / GT Road Corridor,31.589960,74.307910,estimated
+169,170,Shanai Mall,North / GT Road Corridor,31.589000,74.312350,estimated
+170,171,Saman Abad Mor,North / GT Road Corridor,31.587400,74.319740,estimated
+171,172,Pehla Gol Chakar,Central Lahore,31.531020,74.300960,estimated
+172,173,Second Gol Chakar,Central Lahore,31.531020,74.300960,estimated
+173,174,Bohar Wala Chowk,Central Lahore,31.531020,74.300960,estimated
+174,175,Choudhry Colony,Central Lahore,31.531020,74.300960,estimated
+175,176,Shabab Chowk,Central Lahore,31.531020,74.300960,found
+176,177,Pakki Thathi,Central Lahore,31.523150,74.289070,found
+177,178,Bastami Road,Central Lahore,31.534220,74.296400,found
+178,179,Shairan Wali Kothi,Central Lahore,31.535280,74.309920,estimated
+179,180,School Stop,Central Lahore,31.536350,74.323430,estimated
+180,181,Gol Chakar Nala,Central Lahore,31.536880,74.330180,estimated
+181,182,Ponch Road Islamia,Central Lahore,31.537940,74.343690,estimated
+182,183,Islamia Park 1st Gol Chakar,Central Lahore,31.539000,74.357200,estimated
+183,184,Mosque,Central Lahore,31.539000,74.357200,estimated
+184,185,Quarter,Central Lahore,31.539530,74.363960,estimated
+185,186,Chaborji,Central Lahore,31.540060,74.370710,estimated
+186,187,Mian SB,East Lahore / Cantt,31.540590,74.377470,found
+187,189,Waris Road,Central Lahore,31.548620,74.319840,found
+188,190,Ganga Raam,Central Lahore,31.558880,74.332120,estimated
+189,191,Shimla Phari,Central Lahore,31.569140,74.344410,estimated
+190,192,Local Govt. Complex,South Lahore,31.479490,74.300550,estimated
+191,193,Main Bazar Islam Pura,South Lahore,31.479490,74.300550,estimated
+192,194,District Kachari,South Lahore,31.479490,74.300550,estimated
+193,195,Anar Kali,South Lahore,31.479490,74.300550,estimated
+194,196,Chaman Ice Cream,South Lahore,31.479490,74.300550,found
+195,197,Kot Abdul Malik,North Lahore / Shahdara,31.625890,74.229950,found
+196,198,Baddu Pul,North / GT Road Corridor,31.604300,74.271260,estimated
+197,199,Beghum Kot,North / GT Road Corridor,31.593500,74.291910,estimated
+198,200,Yousaf Park,Central Lahore,31.571910,74.333220,found
+199,201,Rustam Factory,Central Lahore,31.540240,74.322210,estimated
+200,202,25 # Stop,Central Lahore,31.519140,74.314870,found
+201,203,G A Musa,North / GT Road Corridor,31.617550,74.291270,found
+202,204,Amir Road,North / GT Road Corridor,31.578480,74.297770,found
+203,205,Shad Bagh Gol Chakar,North Lahore / Shahdara,31.570360,74.340340,estimated
+204,206,New Shad Bagh,North Lahore / Shahdara,31.565480,74.365880,estimated
+205,207,Taj Pura,East Lahore / Cantt,31.558990,74.399930,found
+206,208,Na Khuda Chowk,East Lahore / Cantt,31.563700,74.389960,estimated
+207,209,Narowal Chowk,North / GT Road Corridor,31.591260,74.318880,estimated
+208,210,Offier Mil,North / GT Road Corridor,31.591260,74.318880,estimated
+209,211,Ravi Riyan,North / GT Road Corridor,31.591260,74.318880,estimated
+210,212,Ksk Pump/Tool Plaza,North / GT Road Corridor,31.591260,74.318880,estimated
+211,213,Imamia Colony/Phatak,North / GT Road Corridor,31.591260,74.318880,estimated
+212,214,Lari Adda,North / GT Road Corridor,31.591260,74.318880,found
+213,215,Matchis Factory,North / GT Road Corridor,31.592510,74.303200,estimated
+214,216,Thana Stop,North / GT Road Corridor,31.592510,74.303200,estimated
+215,217,Shadi Hall,North / GT Road Corridor,31.592510,74.303200,estimated
+216,218,Station Shahdra,North Lahore / Shahdara,31.592510,74.303200,estimated
+217,219,Kachari Stop,North / GT Road Corridor,31.592510,74.303200,estimated
+218,220,Shahdra Mor,North Lahore / Shahdara,31.592510,74.303200,estimated
+219,221,Kasur Pura,North / GT Road Corridor,31.592510,74.303200,found
+220,222,Metro Stop,North / GT Road Corridor,31.584360,74.303510,estimated
+221,223,Data Darbar,North / GT Road Corridor,31.578930,74.303720,found
+222,224,Shalami Market,North / GT Road Corridor,31.580500,74.315020,estimated
+223,225,Delhi Gate,North / GT Road Corridor,31.582070,74.326330,found
